@@ -1,0 +1,12 @@
+14669ca3b1519ba2a8f40be287f646d4d7593eb0.js and 57620206d62079baad0e57e6d9ec93120c0f5247.js
+
+JX9 live (2026-09-25): HTTP 404 at /channel/L.A.OJ/weifile/<hash>.js
+
+Reason: JX9 index.js embeds both modules inside obChTK bootstrap
+(project_id cecd08aa6ff548c2); loader may not fetch separate URLs anymore.
+
+Mirror copies: from build/client/channel/L.A.OJ/ (same hash names as
+sha256(project_id+module_id)[:40] per ios13 MANIFEST).
+
+If you previously downloaded these from JX9, that was likely an older
+deploy or your own delivery host, not current jx9adrpc5z8094di7.net.

@@ -1,0 +1,4 @@
+[2026-12-28 05:11:55] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=17.2 ch=- path=/group.html
+[2026-12-28 05:11:55] POST /api/exploit-logs from 127.0.0.1 (157 bytes) (device: IOSF820E4C83391F99C48D910F31D6E16FB) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 05:11:55] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSF820E4C83391F99C48D910F31D6E16FB | received=1
+[2026-12-28 05:11:55] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html

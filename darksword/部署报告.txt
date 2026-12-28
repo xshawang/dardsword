@@ -1,0 +1,21 @@
+来财iOS@LV025 部署报告  2026-12-23 12:52:59
+--------------------------------------------
+面板入口      http://www.eecport.com:7000/
+面板账号      admin / iOS@LV0252026L12d24
+API 端口      http://www.eecport.com:8001/
+投递服务      http://www.eecport.com:7080/
+恢复引擎      http://www.eecport.com:7001/（8787 内网）
+程序目录      /opt/darksword
+站点目录      /www/wwwroot/hd
+数据库        iosios / 用户 lv025
+数据库密码    0d98e942ee187fe5bf6246b2
+8787 接口密钥 9f1A6LIylSSg3T_MqSjUeyxM_KBFDQGDoddRGevojHI
+网关凭据      /etc/darksword-panel.conf（admin / iOS@LV0252026L12d24）
+日志          /var/log/lv025-deploy.log
+
+常用命令：
+  systemctl restart hd8001      # 换面板文件后必须重启（有静态缓存）
+  systemctl status darksword-delivery
+  journalctl -u dc-gateway -n 100
+
+  admin 密码已于 2026-12-24 改为用户指定值（面板 / 网关 / 投递 API 三处一致）。

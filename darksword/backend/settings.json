@@ -1,0 +1,7 @@
+{
+  "admin_port": 7000,
+  "delivery_port": 7070,
+  "chains_dir": "chains",
+  "templates_dir": "templates",
+  "db": "darksword.db"
+}

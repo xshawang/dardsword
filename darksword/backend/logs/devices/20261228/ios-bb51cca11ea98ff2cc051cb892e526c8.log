@@ -1,0 +1,4 @@
+[2026-12-28 05:13:00] GET /ch/lc01 from 127.0.0.1 (device: ios-bb51cca11ea98ff2cc051cb892e526c8)
+[2026-12-28 05:13:00] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-28 05:13:03] POST /report from 127.0.0.1 (341 bytes) (device: ios-bb51cca11ea98ff2cc051cb892e526c8) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 05:13:03] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html

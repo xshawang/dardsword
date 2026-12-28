@@ -1,0 +1,8 @@
+[2026-12-26 11:38:03] GET /ch/lc01 from 127.0.0.1 (device: dev-79ea4a25f90a0c0dc9325d6b94b2ff9d)
+[2026-12-26 11:38:03] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 11:38:05] POST /report from 127.0.0.1 (338 bytes) (device: dev-79ea4a25f90a0c0dc9325d6b94b2ff9d) origin=https://www.eecport.com
+[2026-12-26 11:38:05] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:41:21] GET /ch/lc01 from 127.0.0.1 (device: dev-79ea4a25f90a0c0dc9325d6b94b2ff9d)
+[2026-12-26 11:41:21] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 11:41:24] POST /report from 127.0.0.1 (338 bytes) (device: dev-79ea4a25f90a0c0dc9325d6b94b2ff9d) origin=https://www.eecport.com
+[2026-12-26 11:41:24] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com

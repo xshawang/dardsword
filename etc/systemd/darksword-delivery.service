@@ -1,0 +1,18 @@
+[Unit]
+Description=DarkSword Delivery Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/darksword/backend
+ExecStart=/opt/darksword/venv/bin/python exploit_server.py -H 127.0.0.1 -p 7070
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=DARKSWORD_PUBLIC_BASE=https://www.eecport.com
+Environment=ADMIN_REPORT_URL=http://127.0.0.1:7090/api/report
+Environment=ADMIN_REGISTER_URL=http://127.0.0.1:7090/api/devices/register
+Environment=ADMIN_DEVICE_DATA_URL=http://127.0.0.1:7090/api/device-data
+
+[Install]
+WantedBy=multi-user.target

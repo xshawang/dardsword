@@ -1,0 +1,3 @@
+[2026-12-27 02:20:09] GET /mcp/ from 127.0.0.1 (device: dev-8cf931de47aca0fe77c0298cfb18b0ac)
+[2026-12-27 02:20:09] [REQUEST] code 404, message Not Found
+[2026-12-27 02:20:09] [REQUEST] "GET /mcp/ HTTP/1.1" 404 -

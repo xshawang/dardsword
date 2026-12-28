@@ -1,0 +1,19 @@
+[Unit]
+Description=IM Hub (WhatsApp / Telegram 会话中枢)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/darksword/imhub
+Environment=NODE_ENV=production
+Environment=IMHUB_PORT=7097
+ExecStart=/opt/node22/bin/node /opt/darksword/imhub/server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+StandardOutput=append:/var/log/imhub.log
+StandardError=append:/var/log/imhub.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+[2026-12-26 04:34:38] GET /sse from 127.0.0.1 (device: dev-15fb4edf6fdf2d2a149143b4710eb3a5)
+[2026-12-26 04:34:38] [REQUEST] code 404, message Not Found
+[2026-12-26 04:34:38] [REQUEST] "GET /sse HTTP/1.1" 404 -

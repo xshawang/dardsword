@@ -1,0 +1,24 @@
+[2026-12-26 10:37:05] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 10:37:05] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 10:37:06] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 10:37:06] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 10:38:21] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 10:38:21] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 10:38:21] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 10:38:21] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 10:39:56] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 10:39:56] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 10:39:56] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 10:39:56] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:34:26] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 11:34:26] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 11:34:26] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 11:34:26] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:38:04] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 11:38:04] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 11:38:04] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 11:38:04] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:40:23] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-26 11:40:23] POST /api/exploit-logs from 127.0.0.1 (153 bytes) (device: DEVDF9A94BB4BB624DA9B89C74279A92E8D) origin=https://www.eecport.com
+[2026-12-26 11:40:23] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVDF9A94BB4BB624DA9B89C74279A92E8D | received=1
+[2026-12-26 11:40:23] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com

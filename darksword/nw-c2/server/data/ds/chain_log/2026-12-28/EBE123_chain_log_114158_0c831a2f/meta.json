@@ -1,0 +1,11 @@
+{
+    "time": "2026-12-28T11:41:58+08:00",
+    "ip": "32.202.60.1",
+    "id": "",
+    "text": "probe-after-query-fix",
+    "hex": false,
+    "query": {
+        "text": "probe-after-query-fix",
+        "deviceUUID": "TESTPROBE123"
+    }
+}

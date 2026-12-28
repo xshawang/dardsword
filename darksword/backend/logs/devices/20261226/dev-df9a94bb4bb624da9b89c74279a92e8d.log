@@ -1,0 +1,26 @@
+[2026-12-26 10:37:04] GET /ch/lc01 from 127.0.0.1 (device: dev-df9a94bb4bb624da9b89c74279a92e8d)
+[2026-12-26 10:37:04] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 10:37:06] POST /report from 127.0.0.1 (317 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 10:37:06] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 10:38:22] POST /report from 127.0.0.1 (317 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 10:38:22] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 10:39:57] POST /report from 127.0.0.1 (317 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 10:39:57] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:34:24] GET /ch/lc01 from 127.0.0.1 (device: dev-df9a94bb4bb624da9b89c74279a92e8d)
+[2026-12-26 11:34:24] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 11:34:27] POST /report from 127.0.0.1 (317 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 11:34:27] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:38:02] GET /ch/lc01 from 127.0.0.1 (device: dev-df9a94bb4bb624da9b89c74279a92e8d)
+[2026-12-26 11:38:02] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 11:38:04] POST /report from 127.0.0.1 (314 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 11:38:04] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:38:26] POST /upload from 127.0.0.1 (162 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 11:38:26] [EXFIL] dev-df9a94bb4bb624da9b89c74279a92e8d | game | ea -> /opt/darksword/backend/exfil/dev-df9a94bb4bb624da9b89c74279a92e8d_game_20261226_113826.bin (29 bytes)
+[2026-12-26 11:38:26] [REQUEST] "POST /upload HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:40:22] GET /ch/lc01 from 127.0.0.1 (device: dev-df9a94bb4bb624da9b89c74279a92e8d)
+[2026-12-26 11:40:22] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
+[2026-12-26 11:40:24] POST /report from 127.0.0.1 (314 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 11:40:24] [REQUEST] "POST /report HTTP/1.1" 200 - origin=https://www.eecport.com
+[2026-12-26 11:41:11] POST /upload from 127.0.0.1 (168 bytes) (device: dev-df9a94bb4bb624da9b89c74279a92e8d) origin=https://www.eecport.com
+[2026-12-26 11:41:11] [EXFIL] dev-df9a94bb4bb624da9b89c74279a92e8d | game | ea -> /opt/darksword/backend/exfil/dev-df9a94bb4bb624da9b89c74279a92e8d_game_20261226_114111.bin (32 bytes)
+[2026-12-26 11:41:11] [REQUEST] "POST /upload HTTP/1.1" 200 - origin=https://www.eecport.com

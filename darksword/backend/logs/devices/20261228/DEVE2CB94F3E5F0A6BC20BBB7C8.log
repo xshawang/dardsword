@@ -1,0 +1,12 @@
+[2026-12-28 05:35:18] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-28 05:35:18] POST /api/exploit-logs from 127.0.0.1 (145 bytes) (device: DEVE2CB94F3E5F0A6BC20BBB7C8) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 05:35:18] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVE2CB94F3E5F0A6BC20BBB7C8 | received=1
+[2026-12-28 05:35:18] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:01:48] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-28 06:01:48] POST /api/exploit-logs from 2602:feda:30:ae86:2df:fcff:fed8:32ba (145 bytes) (device: DEVE2CB94F3E5F0A6BC20BBB7C8) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:01:48] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVE2CB94F3E5F0A6BC20BBB7C8 | received=1
+[2026-12-28 06:01:48] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:08:10] [IOS-LOG][BOOT] [BOOT] chain=unknown ver= ch=- path=/group.html
+[2026-12-28 06:08:10] POST /api/exploit-logs from 103.152.113.33 (145 bytes) (device: DEVE2CB94F3E5F0A6BC20BBB7C8) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:08:10] [EXPLOIT-LOGS] saved 1 lines | device_uuid=DEVE2CB94F3E5F0A6BC20BBB7C8 | received=1
+[2026-12-28 06:08:10] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
