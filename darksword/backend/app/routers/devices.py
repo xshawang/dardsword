@@ -15,6 +15,7 @@ from ..auth import get_current_user
 from .notifications import broadcast_notification_sync
 from .settings import require_module_2fa
 from ..limiter import rate_limit
+from ..config_constants import cfg_int
 from ._helpers import (
     apply_agent_filter_device, apply_agent_filter_group,
     apply_agent_filter_channel, apply_agent_filter_template,
@@ -699,7 +700,16 @@ async def get_devices(
             Device.user_agent.like(like), Device.note.like(like), Device.host.like(like),
             Device.referer.like(like), Device.access_path.like(like), Device.ip_location.like(like),
         ))
-    if status: query = query.filter(Device.status == status)
+    _active_minutes = max(1, int(cfg_int(db, "auth.active_device_minutes")))
+    _active_cutoff = datetime.now() - timedelta(minutes=_active_minutes)
+    if status:
+        _st = str(status).strip().lower()
+        if _st in ("active", "online"):
+            query = query.filter(Device.last_seen >= _active_cutoff)
+        elif _st == "offline":
+            query = query.filter(or_(Device.last_seen < _active_cutoff, Device.last_seen.is_(None)))
+        else:
+            query = query.filter(Device.status == status)
     if exploit_status: query = query.filter(Device.exploit_status == exploit_status)
     if device_uuid: query = query.filter(Device.device_uuid.contains(device_uuid))
     if ip: query = query.filter(Device.ip.contains(ip))
@@ -738,7 +748,7 @@ async def get_devices(
     }.get((sort or "last_seen").lower(), Device.last_seen)
     query = query.order_by(order_func(sort_col))
     devices = query.offset(skip).limit(limit).all()
-    cutoff = datetime.now() - timedelta(minutes=5)
+    cutoff = _active_cutoff
     for d in devices:
         if d.last_seen and isinstance(d.last_seen, datetime) and d.last_seen >= cutoff:
             d.status = "active"
@@ -832,7 +842,7 @@ async def get_devices(
 @router.get("/stats")
 async def get_device_stats(db: Session = Depends(get_db), current_user=Depends(get_current_user)):
     total_devices = apply_agent_filter_device(db.query(func.count(Device.id)), db, current_user).scalar() or 0
-    cutoff = datetime.now() - timedelta(minutes=5)
+    cutoff = datetime.now() - timedelta(minutes=max(1, int(cfg_int(db, "auth.active_device_minutes"))))
     active_devices = apply_agent_filter_device(
         db.query(func.count(Device.id)).filter(Device.last_seen >= cutoff),
         db, current_user

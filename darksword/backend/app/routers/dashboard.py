@@ -106,8 +106,10 @@ async def dashboard_stats(
 async def dashboard_summary(db: Session = Depends(get_db), current_user=Depends(get_current_user)):
     dev_q = apply_agent_filter_device(db.query(Device), db, current_user)
     total_devices = dev_q.count() or 0
-    active = dev_q.filter(Device.status == "active").count() or 0
-    offline = dev_q.filter(Device.status == "offline").count() or 0
+    _active_minutes = max(1, int(cfg_int(db, "auth.active_device_minutes")))
+    _active_cutoff = datetime.now() - timedelta(minutes=_active_minutes)
+    active = dev_q.filter(Device.last_seen >= _active_cutoff).count() or 0
+    offline = max(0, int(total_devices or 0) - int(active or 0))
     by_os = dict(dev_q.with_entities(Device.os_version, func.count(Device.id)).group_by(Device.os_version).all())
     by_model = dict(dev_q.with_entities(Device.device_model, func.count(Device.id)).group_by(Device.device_model).all())
 

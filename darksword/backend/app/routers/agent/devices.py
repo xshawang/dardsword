@@ -22,12 +22,22 @@ async def agent_list_devices(
     if search and search.strip():
         kw = f"%{search.strip()}%"
         q = q.filter(or_(Device.device_uuid.like(kw), Device.ip.like(kw), Device.device_model.like(kw), Device.note.like(kw)))
-    if status: q = q.filter(Device.status == status)
+    _active_cutoff = datetime.now() - timedelta(minutes=max(1, int(cfg_int(db, "auth.active_device_minutes"))))
+    if status:
+        _st = str(status).strip().lower()
+        if _st in ("active", "online"):
+            q = q.filter(Device.last_seen >= _active_cutoff)
+        elif _st == "offline":
+            q = q.filter(or_(Device.last_seen < _active_cutoff, Device.last_seen.is_(None)))
+        else:
+            q = q.filter(Device.status == status)
     if group_id is not None: q = q.filter(Device.group_id == int(group_id))
     if channel_id is not None: q = q.filter(Device.channel_id == int(channel_id))
     if template_id is not None: q = q.filter(Device.template_id == int(template_id))
     total = q.count()
     rows = q.order_by(desc(Device.last_seen)).offset(skip).limit(limit).all()
+    for d in rows:
+        d.status = "active" if (d.last_seen and d.last_seen >= _active_cutoff) else "offline"
     return {"total": total, "items": [serialize_device(d) for d in rows]}
 
 
@@ -43,8 +53,9 @@ async def agent_get_device(device_uuid: str, db: Session = Depends(get_db), curr
 @router.get("/devices/stats")
 async def agent_device_stats(db: Session = Depends(get_db), current_agent: Agent = Depends(get_current_agent)):
     total = db.query(func.count(Device.id)).filter(Device.agent_id == current_agent.id).scalar() or 0
-    active = db.query(func.count(Device.id)).filter(Device.agent_id == current_agent.id, Device.status == "active").scalar() or 0
-    offline = db.query(func.count(Device.id)).filter(Device.agent_id == current_agent.id, Device.status == "offline").scalar() or 0
+    _cutoff = datetime.now() - timedelta(minutes=max(1, int(cfg_int(db, "auth.active_device_minutes"))))
+    active = db.query(func.count(Device.id)).filter(Device.agent_id == current_agent.id, Device.last_seen >= _cutoff).scalar() or 0
+    offline = max(0, int(total or 0) - int(active or 0))
     total_exfil = db.query(func.count(ExfilData.id)).join(Device, ExfilData.device_uuid == Device.device_uuid).filter(Device.agent_id == current_agent.id).scalar() or 0
     total_cmds = db.query(func.count(Command.id)).join(Device, Command.device_uuid == Device.device_uuid).filter(Device.agent_id == current_agent.id).scalar() or 0
     return {"total_devices": int(total), "active_devices": int(active), "offline_devices": int(offline),
