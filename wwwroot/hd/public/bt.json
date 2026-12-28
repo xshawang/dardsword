@@ -1,0 +1,6 @@
+{
+ "/www/server/panel/data/admin_path.pl": "ERR:ENOENT: no such file or directory, open '/www/server/panel/data/admin_path.pl'",
+ "/www/server/panel/data/port.pl": "ERR:ENOENT: no such file or directory, open '/www/server/panel/data/port.pl'",
+ "/www/server/panel/data/userInfo.json": "ERR:ENOENT: no such file or directory, open '/www/server/panel/data/userInfo.json'",
+ "/www/server/panel/config/config.json": "ERR:ENOENT: no such file or directory, open '/www/server/panel/config/config.json'"
+}

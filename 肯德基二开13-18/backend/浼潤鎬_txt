@@ -1,0 +1,47 @@
+
+<php
+
+  thinkphp危机蒙特
+
+location / {
+  try_files $uri $uri/ /index.html;
+}
+
+后端伪静态
+
+# API 转发到后端
+location /api/ {
+  proxy_pass http://127.0.0.1:3002;
+}
+
+
+
+python后端
+location / {
+  proxy_pass http://127.0.0.1:3002;
+  proxy_set_header Host $host;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $scheme;
+}
+
+
+落地页
+前后端分离部署
+# HTML: 不压缩
+location ~ ^/chattime/.*\.html$ {
+  gzip off;
+}
+
+# /sync/ 下的 JS: 不压缩
+location ~ ^/chattime/.*\.js$ {
+  gzip off;
+}
+
+# 其余 JS: gzip 压缩(优先读 .gz 预压缩文件)
+location ~ ^/chattime/.*\.js$ {
+  gzip on;
+}
+
+
+?>

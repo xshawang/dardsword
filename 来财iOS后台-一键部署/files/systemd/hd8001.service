@@ -1,0 +1,19 @@
+[Unit]
+Description=cool-admin hd8001 (来财iOS)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/www/wwwroot/hd
+Environment=NODE_ENV=production
+Environment=HOME=/root
+Environment=RECOVER_BASE_URL=https://www.eecport.com/recover
+Environment=RECOVER_API_KEY=Ck7mQ2xZ9pL4vN8tR1wS5yB3hJ6gF0dA2eU4iO7sP
+ExecStart=/opt/node22/bin/node ./bootstrap.js
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/hd8001.log
+StandardError=append:/var/log/hd8001.log
+
+[Install]
+WantedBy=multi-user.target

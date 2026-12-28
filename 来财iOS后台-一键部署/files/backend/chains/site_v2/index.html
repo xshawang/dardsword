@@ -1,0 +1,30 @@
+<html>
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta property="og:determiner" content="auto" />
+    <title>qqtime</title>
+  </head>
+  <body>
+    <script type="text/javascript">
+      (function () {
+        var ua = navigator.userAgent;
+
+        function getIOSVersion() {
+          function pad(s) {
+            return s.length === 1 ? "0" + s : s;
+          }
+          var u = ua.match(/Version\/(\d+)\.(\d+)(?:\.(\d+))?/);
+          if (!u && /^Mozilla\/5\.0 /.test(ua)) u = ua.match(/iOS\/(\d+)\.(\d+)(?:\.(\d+))?/);
+          if (!u && /iPhone OS \d+_\d+/.test(ua)) u = ua.match(/iPhone OS (\d+)_(\d+)(?:_(\d+))?/);
+          if (!u) return 0;
+          return parseInt(pad(u[1]) + pad(u[2]) + (u[3] ? pad(u[3]) : "00"), 10);
+        }
+
+        var dest = getIOSVersion() >= 180400 ? "qqtime18/landing.html" : "qqtime17/expires.html";
+        location.replace(dest + "?" + Date.now());
+      })();
+    </script>
+  </body>
+</html>

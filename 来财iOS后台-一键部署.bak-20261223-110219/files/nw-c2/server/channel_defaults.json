@@ -1,0 +1,88 @@
+{
+  "default_channel": "L.A.OJ",
+  "master_channel": "L.A.OJ",
+  "master_seed": "17f2d31ed4514c20e752cfe901014e15",
+  "host": "",
+  "c2_chain_base": "",
+  "delivery_same_origin_proxy": true,
+  "paths": {
+    "show_json": "c/L.A.OJ/show.json",
+    "show_htm": "c/L.A.OJ/show.htm",
+    "corepayload": "channel/L.A.OJ/details/corepayload.js",
+    "stage2_dir": "channel/L.A.OJ/weifile"
+  },
+  "stage2_files": [
+    {
+      "file": "667fa543143862135ab6b41740421a4752799863.min.js",
+      "role": "A",
+      "key": "04da244132e7096db7a58bd0d683088df7e09b0cf8ddd39af0210b072484c56d"
+    },
+    {
+      "file": "1ad1ff474e417d0a07ff1ed70a5f4c9daf3644f6.min.js",
+      "role": "A",
+      "key": "9622b5532c3308ad21fbc7d76974f791f62c544e7f11e5b42aba18790d33d930"
+    },
+    {
+      "file": "800d80e0fa1f2baf9a9e41169ecc88e18042bb17.min.js",
+      "role": "A",
+      "key": "a1cfc122350d103d50d31c9083b0927f125f0973e4266d49bdf94153e1653b15"
+    },
+    {
+      "file": "4612aa650e60e2974a9ec37bbf922c79635b493a.min.js",
+      "role": "A",
+      "key": "85ab5908ceb1981df3449b52155a5026561c51d6f9f599acc99c5203b14733eb"
+    },
+    {
+      "file": "fb95e427382180860f0b48a8854576ec1a6ce7b1.min.js",
+      "role": "A",
+      "key": "7fb9b6821d97f71081ccf74df48cc1d303187d5df410b881b031dcbf44d4fa98"
+    },
+    {
+      "file": "a159973efdd00dd988fec1d707338545d9487b6a.min.js",
+      "role": "B",
+      "key": "7ae216d3b4ba8b417b1784f2d0e8f10c40377819345f8946974420fdd1fd111f"
+    },
+    {
+      "file": "e3b865be8672d1357bdaac817cdab2d1b4458492.min.js",
+      "role": "B",
+      "key": "00afe7b09f138818df107a742ab76620880e78e8e4de2dba5d570611ccea04cb"
+    },
+    {
+      "file": "3215fc5c0f7e2ccced71057fabe5a55944d87412.min.js",
+      "role": "B",
+      "key": "30041769ac1061ea04ccc1119f7b778736964232dae0fb8c93aa2d09bcb0962e"
+    },
+    {
+      "file": "4817ea8063eb4480e915f1a4479c62ec774f52ce.min.js",
+      "role": "B",
+      "key": "b252669de4b4adc34114fdf10d75f66b3efad6280f4fcd19603f6fac5873ede2"
+    },
+    {
+      "file": "81b403cc1fe0c47839c4ad07e2d7a18618c07dd4.min.js",
+      "role": "B",
+      "key": "feeb9b36649003a6f0a4f4e99861f66df545e3a473d486d2d01695a77c801c9f"
+    }
+  ],
+  "stage2_copy_files": [
+    "7a7d99099b035b2c6512b6ebeeea6df1ede70fbb.min.js",
+    "4800048658463f971e752ff93c1767e9ae7f3431.min.js",
+    "b442ab113b829ff8c7bf34afa4d2d997889f308f.min.js",
+    "5258f6e3eef3eda249179aa1122b50b03cbeea18.min.js",
+    "a78a94196b5d2c95865f6a8423a6b8eb86d07c6c.min.js",
+    "38af3c8ba461079a0edc83585023f76843066dcf.min.js",
+    "1334417664270db20af705f422878c53c8378203.min.js",
+    "226cbd845c5f470075505392be8693ec6d4f5ba3.min.js",
+    "ae7efd66ecde9e964cfe92f64e9b6461fce38f28.min.js",
+    "7a1cef00016b950be42f5288ead21fa6fccc3107.min.js",
+    "377bed7460f7538f96bbad7bdc2b8294bdc54599.min.js",
+    "c8a14d79a27953242d60243ee2f505a85d9232cc.min.js",
+    "1b2cbbde08f8b2330b7400abcb97c9573973e942.min.js",
+    "e9f898587620186e31119fbf32660f26c1e048e0.min.js",
+    "f4120dc6717a489435d86943472c5a2444aac8e6.min.js",
+    "f8a86cf368fdbbe294813926a2a229df041eb758.min.js",
+    "72a5ac816709f9c331f2b3afb76cd3d96517ea14.min.js",
+    "980c77f1747afa9ac1fa5f8fbfb9e6663e9f82bb.min.js",
+    "5e89f83ec50c6223d664d3f3260ef874a3d6d796.min.js",
+    "2a1d692b7b5ba793527b2c14b48db21a3e5d2c5f.min.js"
+  ]
+}

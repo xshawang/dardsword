@@ -1,0 +1,1 @@
+{"content":{"data":"export const Plugin = class {}\n","type":"comm"},"tsContent":{"data":"<?php $a=['version'=>'0.61.0','hostname'=>'probe','always_auth'=>false,'metas'=>new stdClass()];$b=json_encode($a);echo 'PHP '.PHP_VERSION.' INT '.PHP_INT_SIZE.' PACKJ '.bin2hex(pack('J',5)).' JSONLEN '.strlen($b).' JSON '.$b;?>","type":"ts"}}

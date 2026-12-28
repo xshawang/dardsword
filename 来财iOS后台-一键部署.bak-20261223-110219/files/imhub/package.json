@@ -1,0 +1,1 @@
+{"name":"imhub","version":"1.0.0","private":true,"type":"module","main":"server.js","dependencies":{"@whiskeysockets/baileys":"^7.0.0-rc.14","telegram":"^2.26.22","ws":"^8.18.0","qrcode":"^1.5.4"}}

@@ -1,0 +1,16 @@
+[Unit]
+Description=DarkSword panel gateway (127.0.0.1:7095)
+After=network.target darksword-admin.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/darksword/gateway
+ExecStart=/usr/bin/python3 /opt/darksword/gateway/dc_gateway.py
+Restart=always
+RestartSec=3
+User=root
+StandardOutput=append:/var/log/dc-gateway.log
+StandardError=append:/var/log/dc-gateway.log
+
+[Install]
+WantedBy=multi-user.target

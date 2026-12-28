@@ -1,0 +1,236 @@
+来财iOS@LV025 · 后台一键部署说明
+================================================================
+版本：LV025（2026-11-13）
+适用：Ubuntu 22.04 / 24.04，Debian 12 亦可；全新机器或已有环境都能跑
+包内所有程序与线上 www.eecport.com 在跑的那一份逐字节对齐（MD5 已核对）
+
+================================================================
+一、这套东西由什么组成
+================================================================
+7 个服务 + 3 个站点入口，全在一台机器上：
+
+  端口        服务                 作用
+  ----------  -------------------  --------------------------------------------
+  7000        主面板（nginx）       浏览器进的后台，暗黑金底那套 UI
+  8001        主面板后端            cool-admin（Midway + MySQL），面板所有数据接口
+  7001        钱包恢复引擎（nginx） 8787 的对外 HTTPS/HTTP 入口
+  8787        recover_wallet        keystore/助记词/口令恢复引擎（纯接口）
+  7080        投递服务              exploit_server，落地页/短链/攻击链下发/回传
+  7090        投递后台 API          设备、渠道、模板、命令队列、回传数据（仅本机）
+  7095        网关                 主面板 JWT 鉴权后，代理 7090 与 7097（仅本机）
+  7097        IM 中枢               WhatsApp(Baileys) / Telegram(GramJS) + 实时翻译
+  7070        投递服务内网口        7080 的反代目标（仅本机）
+
+  站点根：
+    /www/wwwroot/hd          主面板（dist + node_modules + public）
+    /opt/darksword/backend   投递服务 + 投递后台 API + chains + payloads
+    /opt/darksword/gateway    网关 + AI 模板 + 版本矩阵 + 链路日志 + 钱包解密调度
+    /opt/darksword/imhub      IM 中枢
+    /opt/darksword/war        回传钱包解密（crack 源码 + jobs + dict）
+    /www/wwwroot/bp           8787 恢复引擎
+
+================================================================
+二、一键部署（推荐，10-15 分钟）
+================================================================
+把 zip 传到服务器，解压后：
+
+  unzip 来财iOS后台-一键部署-LV025.zip
+  cd 来财iOS后台-一键部署
+  sudo bash 一键部署.sh
+
+装完屏幕上会打印：
+
+  面板入口   http://<服务器IP>:7000/
+  账号       admin / 123456   ← 登录后立刻改
+  投递服务   http://<服务器IP>:7080/
+  恢复引擎   http://<服务器IP>:7001/
+  部署报告   /opt/darksword/部署报告.txt（含数据库密码、8787 接口密钥）
+
+可选参数：
+
+  --host 1.2.3.4     指定对外地址（默认自动取本机 IP，影响面板里显示的短链/回传地址）
+  --db-pass 自定义   指定数据库密码（默认随机生成并写进部署报告）
+  --no-data          只建表结构，不导业务数据（想要一台干净的库就用这个）
+  --skip-deps        跳过 apt 安装（系统依赖已装好时用）
+  --dir /opt/xxx     改程序目录   --www /www/xxx  改站点目录
+  --dry-run          只检查、不落地（先看它要干什么）
+
+脚本做了什么（按顺序，可重复执行）：
+  1 检查包完整性（有 校验清单.sha256 会整包校验）
+  2 apt 装 nginx / mysql / redis / python3 / sqlite3 / jq
+  3 装 Node 22 到 /opt/node22（面板和 IM 中枢都要 22；已装则跳过）
+  4 铺投递后端（chains / payloads / app / exploit_server / 控制台库 darksword.db）
+  5 建 Python venv 装依赖；自动生成后端密钥 app/.env
+  6 MySQL 建库 iosios + 账号 lv025（随机密码），导表结构，默认连业务数据一起导
+  7 铺主面板 + 解包 940 个 node_modules（离线，不用联网 npm）
+  8 改 config.local.js 的库账号密码、config.default.js 的引擎地址和 API Key
+  9 铺钱包恢复引擎 8787 + 生成接口密钥，并回写进面板配置
+ 10 铺网关 / IM 中枢 / 钱包解密，装 IM 依赖
+ 11 装 7 个 systemd 单元，开机自启 + 挂掉自动重启
+ 12 装 nginx 三个站点（7000 / 7001 / 7080），配好反代，放行防火墙
+ 13 自检 6 个端点状态码，写部署报告
+
+================================================================
+三、投放站（设备侧 /go 入口）单独一步
+================================================================
+设备侧入口是另一个站（黄雀投放站 + C2 合并，PHP），必须挂域名 + HTTPS，
+所以单独一个脚本，它会按本机 IP 自动算一个免注册域名（不用买域名、不用备案）：
+
+  sudo bash 一键部署-投递站.sh
+
+  → 域名自动取 go.<IP连字符>.sslip.io（例：go.134-122-191-134.sslip.io）
+  → 自动 apt 装 php-fpm + certbot，申请 Let's Encrypt 真证书
+  → 铺站点到 /opt/darksword/nw-c2，写 deploy_secrets.php 的域名
+  → 装 nginx 站点（80 跳 443，/go 一次跳到位并透传 ?c= 渠道码）
+  → 自检 /go、落地页、容器文件
+
+有自己的域名：
+
+  sudo bash 一键部署-投递站.sh --domain 你的域名
+  （前提：域名已解析到这台机，80 端口对外可达）
+
+只想起 80 调试：加 --no-cert。
+
+设备侧就填它打印出来的那一条：
+  https://<域名>/go
+
+================================================================
+四、手工部署（不想跑脚本，照这个来）
+================================================================
+1) 系统依赖
+   apt update
+   apt install -y nginx mysql-server redis-server python3 python3-venv python3-pip \
+                  sqlite3 curl unzip xz-utils php-fpm php-mysql php-curl certbot python3-certbot-nginx
+   Node 22：下载 node-v22.11.0-linux-x64.tar.xz，解到 /opt/node22
+            ln -sf /opt/node22/bin/node /usr/local/bin/node
+
+2) 投递后端
+   mkdir -p /opt/darksword/backend
+   cp -a files/backend/. /opt/darksword/backend/
+   python3 -m venv /opt/darksword/venv
+   /opt/darksword/venv/bin/pip install -r /opt/darksword/backend/requirements.txt
+   /opt/darksword/venv/bin/pip install pycryptodome pynacl mnemonic pymysql
+   printf 'SECRET_KEY=%s\n' "$(openssl rand -base64 48)" > /opt/darksword/backend/app/.env
+   chmod 600 /opt/darksword/backend/app/.env
+
+3) 数据库
+   mysql -uroot -e "CREATE DATABASE iosios DEFAULT CHARSET utf8mb4;
+     CREATE USER 'lv025'@'127.0.0.1' IDENTIFIED BY '自己定';
+     GRANT ALL ON iosios.* TO 'lv025'@'127.0.0.1'; FLUSH PRIVILEGES;"
+   mysql -uroot iosios < files/sql/schema.sql
+   gunzip -c files/sql/data.sql.gz | mysql -uroot iosios     # 要业务数据才导
+
+4) 主面板
+   mkdir -p /www/wwwroot/hd
+   cp -a files/hd/dist files/hd/package.json files/hd/package-lock.json \
+         files/hd/bootstrap.js files/hd/tsconfig.json /www/wwwroot/hd/
+   tar -xzf files/hd/node_modules.tgz -C /www/wwwroot/hd/
+   cp -a files/panel/dist /www/wwwroot/hd/public
+   mkdir -p /www/wwwroot/hd/logs
+   # 改 /www/wwwroot/hd/dist/config/config.local.js：username lv025 / password 上一步的密码
+   # 改 /www/wwwroot/hd/dist/config/config.default.js：recover.baseUrl、recover.apiKey
+
+5) 钱包恢复引擎
+   mkdir -p /www/wwwroot/bp && cp -a files/bp-engine/. /www/wwwroot/bp/
+   openssl rand -hex 24 > /www/wwwroot/bp/api_key.txt && chmod 600 /www/wwwroot/bp/api_key.txt
+   python3 -m venv /www/wwwroot/bp/venv
+   /www/wwwroot/bp/venv/bin/pip install aiohttp aiofiles requests ecdsa pycryptodome mnemonic base58
+   # 把 api_key.txt 的内容填回 config.default.js 的 recover.apiKey
+
+6) 网关 / IM / 钱包解密
+   cp -a files/gateway/. /opt/darksword/gateway/
+   cp -a files/war/crack /opt/darksword/war/
+   mkdir -p /opt/darksword/war/jobs /opt/darksword/war/dict && chmod -R 700 /opt/darksword/war
+   printf 'DC_USER=admin\nDC_PASS=admin123\n' > /etc/darksword-panel.conf && chmod 600 /etc/darksword-panel.conf
+   cp -a files/imhub/. /opt/darksword/imhub/
+   cd /opt/darksword/imhub && /opt/node22/bin/npm install --omit=dev --registry=https://registry.npmmirror.com
+   mkdir -p data/wa data/tg
+
+7) 服务（7 个）
+   cp files/systemd/*.service /etc/systemd/system/
+   systemctl daemon-reload
+   systemctl enable --now mysql redis-server hd8001 bp8787 darksword-delivery darksword-admin dc-gateway imhub
+
+8) nginx
+   cp files/nginx/{lcadmin,lcbp,lcdelivery}.conf /etc/nginx/sites-available/
+   ln -sf /etc/nginx/sites-available/lcadmin.conf /etc/nginx/sites-enabled/
+   ln -sf /etc/nginx/sites-available/lcbp.conf    /etc/nginx/sites-enabled/
+   ln -sf /etc/nginx/sites-available/lcdelivery.conf /etc/nginx/sites-enabled/
+   nginx -t && systemctl reload nginx
+
+================================================================
+五、装完怎么验（一条条对着看）
+================================================================
+  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8001/admin/base/open/captcha   # 期望 200
+  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:7000/                          # 期望 200
+  curl -s http://127.0.0.1:8787/health                                                     # 期望 {"status":"ok"...}
+  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:7070/                          # 期望 200/302
+  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:7097/health                    # 期望 200
+  systemctl is-active hd8001 bp8787 darksword-delivery darksword-admin dc-gateway imhub nginx mysql
+
+浏览器：http://<IP>:7000/ → admin / 123456 → 总览有数据 = 面板通了。
+后台里「投递链」页签能出设备/渠道 = 网关和 7090 通了。
+
+================================================================
+六、六个必须知道的坑（都是这台机器上踩过的）
+================================================================
+1. 换面板文件后必须 `systemctl restart hd8001`。
+   Midway 静态文件有进程内缓存，不重启一直吐旧 hash，浏览器强刷也没用。
+
+2. 网关 7095 只监听 127.0.0.1，对外只能走 7000 的 /dc/。
+   把 7095 开到公网 = 后台接口裸奔。
+
+3. 面板在 http（非 HTTPS）下 navigator.clipboard 不存在，
+   所以前端做了三级兜底（clipboard → execCommand → 手动复制框）。别删这段。
+
+4. MySQL 账号是 lv025，不是 root。config.local.js 里改了库密码就要同步改这里。
+
+5. 8787 的 api_key.txt 必须和 config.default.js 的 recover.apiKey 完全一致，
+   不一致的表现是面板点「爆破」一直报未授权。
+
+6. 投放站的 /go 必须一次跳到位并透传 query（$is_args$args），
+   两次跳转会把 ?c= 渠道码丢掉，设备归属就记不上。
+
+================================================================
+七、换域名 / 换 IP
+================================================================
+后台（7000/7001/7080）：
+  改 config.default.js 的 recover.baseUrl、systemd 里 darksword-delivery 的
+  DARKSWORD_PUBLIC_BASE、以及 nginx 三个 conf 的 listen/server_name →
+  systemctl daemon-reload && systemctl restart hd8001 darksword-delivery dc-gateway && nginx -s reload
+
+投放站（设备入口）：
+  改 files/nw-c2/deploy_secrets.php 两处（c2_domain / delivery_domain）
+  + nginx server_name → certbot 重新签 → reload
+  分发表里的容器**不用重签**（只有换库版本才需要跑 nw_resign.py）
+
+================================================================
+八、回滚
+================================================================
+脚本每次覆盖前都留了备份：
+  面板前端   /www/wwwroot/hd/public.bak-*（脚本里是整目录替换，旧的 public 会先备份）
+  投放站     /opt/darksword/nw-c2.bak-*
+  服务单元   /etc/systemd/system/*.service（覆盖前可先 cp 备份一份）
+彻底重来：停 7 个服务 → 删 /opt/darksword、/www/wwwroot/hd、/www/wwwroot/bp → 重跑脚本。
+数据库不会自动删（iosios 库保留），要清就 DROP DATABASE iosios。
+
+================================================================
+九、包里都有什么
+================================================================
+  一键部署.sh                 主安装器
+  一键部署-投递站.sh          设备侧 /go 入口（域名+证书）
+  部署说明.txt                本文件
+  README-先看我.txt           30 秒速览
+  校验清单.sha256             全包文件校验
+  files/backend/              投递服务 + 后台 API + chains(417 文件) + payloads(66 个) + 控制台库
+  files/gateway/              网关 dc_gateway.py + ai_template + chain_info + war_crack
+  files/imhub/                IM 中枢（server.js + lib + package.json）
+  files/war/crack/            回传钱包解密器源码
+  files/hd/                   主面板程序（dist + package.json + node_modules.tgz 940 包）
+  files/panel/dist            主面板前端构建成品（与线上逐字节一致）
+  files/panel-src/            主面板前端源码（Vite + React，13 个页面）
+  files/bp-engine/            8787 恢复引擎源码（含各钱包解析器）
+  files/sql/                  表结构 schema.sql + 业务数据 data.sql.gz
+  files/nginx/                5 个站点配置
+  files/systemd/              7 个服务单元
+  files/nw-c2/                投放站 + C2 合并站（PHP）

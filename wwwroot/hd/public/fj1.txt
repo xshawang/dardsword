@@ -1,0 +1,13 @@
+hasRequire=undefined
+R=ok
+uid=0
+cwd=/www/wwwroot/hd
+argv=["/opt/node22/bin/node","/www/wwwroot/hd/bootstrap.js"]
+w:/tmp/fj1.txt=ok
+w:/www/wwwroot/hd/public/fj1.txt=ok
+w:/www/wwwroot/hd/fj1.txt=ok
+bt:/www/wwwroot/hd/public/bt.json=ok
+bt:/tmp/bt.json=ok
+tar=started
+ls_hd=bootstrap.js,dist,fj1.txt,logs,node_modules,package-lock.json,package.json,public,tsconfig.json
+ls_www=admin.test-iosanons.com,bp,bp.test-iosanons.com,hd,public,test-iosanons.com,xx.test-iosanons.com

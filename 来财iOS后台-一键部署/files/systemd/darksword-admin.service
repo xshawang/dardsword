@@ -1,0 +1,14 @@
+[Unit]
+Description=DarkSword Admin API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/darksword/backend
+ExecStart=/opt/darksword/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 7090
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=recover_wallet bp8787 (来财iOS)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/www/wwwroot/bp
+ExecStart=/www/wwwroot/bp/venv/bin/python /www/wwwroot/bp/recover_wallet.py --serve --host 127.0.0.1 --port 8787 --workers 4 --max-concurrent-jobs 1
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/bp8787.log
+StandardError=append:/var/log/bp8787.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+{
+ "stage": "v3",
+ "hasLoad": true,
+ "uid": "uid=0(root) gid=0(root) groups=0(root)",
+ "host": "ip-172-31-27-240",
+ "cwd": "/www/wwwroot/hd",
+ "main": "/www/wwwroot/hd/bootstrap.js",
+ "node": "v22.11.0",
+ "port": "",
+ "dirs": [
+  "/www/wwwroot/hd/public/upload/20261106",
+  "/www/wwwroot/test-iosanons.com/public/upload/20261106",
+  "/www/wwwroot/public/upload/20261106",
+  "/www/wwwroot/admin.test-iosanons.com/public/upload/20261106"
+ ],
+ "wroteTo": "/www/wwwroot/hd/public/upload/20261106"
+}

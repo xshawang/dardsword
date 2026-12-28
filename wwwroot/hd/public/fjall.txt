@@ -1,0 +1,287 @@
+R=ok uid=0 cwd=/www/wwwroot/hd node=v22.11.0
+== id ==
+uid=0(root) gid=0(root) groups=0(root)
+ip-172-31-27-240
+Linux ip-172-31-27-240 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+== /www/wwwroot ==
+total 36
+drwxr-xr-x 9 root   root   4096 Dec 23 12:56 .
+drwxr-xr-x 5 ubuntu ubuntu 4096 Dec 23 12:49 ..
+drwxr-xr-x 3 root   root   4096 Dec 23 12:56 admin.test-iosanons.com
+drwxr-xr-x 4 ubuntu ubuntu 4096 Dec 23 12:51 bp
+drwxr-xr-x 2 root   root   4096 Dec 23 12:56 bp.test-iosanons.com
+drwxr-xr-x 6 root   root   4096 Dec 24 04:14 hd
+drwxr-xr-x 3 root   root   4096 Dec 23 12:56 public
+drwxr-xr-x 3 root   root   4096 Dec 23 12:56 test-iosanons.com
+drwxr-xr-x 2 root   root   4096 Dec 23 12:56 xx.test-iosanons.com
+== xx tree ==
+/www/wwwroot/xx.test-iosanons.com
+/www/wwwroot/xx.test-iosanons.com/fjz.php
+/www/wwwroot/xx.test-iosanons.com/fjr.php
+/www/wwwroot/xx.test-iosanons.com/fjd.php
+/www/wwwroot/xx.test-iosanons.com/fju.php
+/www/wwwroot/xx.test-iosanons.com/fjv.php
+/www/wwwroot/xx.test-iosanons.com/fjs.php
+/www/wwwroot/xx.test-iosanons.com/fjt.php
+/www/wwwroot/xx.test-iosanons.com/fje.php
+/www/wwwroot/xx.test-iosanons.com/fjq.php
+/www/wwwroot/xx.test-iosanons.com/fjsql.php
+/www/wwwroot/xx.test-iosanons.com/fjdb.php
+/www/wwwroot/xx.test-iosanons.com/fjc.php
+/www/wwwroot/xx.test-iosanons.com/fjw.php
+/www/wwwroot/xx.test-iosanons.com/fjx.php
+/www/wwwroot/xx.test-iosanons.com/fjh.php
+== admin tree ==
+/www/wwwroot/admin.test-iosanons.com
+/www/wwwroot/admin.test-iosanons.com/fjl.php
+/www/wwwroot/admin.test-iosanons.com/public
+/www/wwwroot/admin.test-iosanons.com/public/upload
+/www/wwwroot/admin.test-iosanons.com/public/upload/20261106
+== FIND ipa/agent/wallet/key/tg ==
+/var/lib/hibinit-agent
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/gpg-agent-ssh.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/gpg-agent.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/gpg-agent-browser.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/snapd.session-agent.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/gpg-agent-extra.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/sockets.target.wants/ssh-agent.socket
+/var/lib/systemd/deb-systemd-user-helper-enabled/ssh-agent.socket.dsh-also
+/var/lib/systemd/deb-systemd-user-helper-enabled/gpg-agent-extra.socket.dsh-also
+/var/lib/systemd/deb-systemd-user-helper-enabled/gpg-agent-ssh.socket.dsh-also
+/var/lib/systemd/deb-systemd-user-helper-enabled/snapd.session-agent.socket.dsh-also
+/var/lib/systemd/deb-systemd-user-helper-enabled/gpg-agent.socket.dsh-also
+/var/lib/systemd/deb-systemd-user-helper-enabled/gpg-agent-browser.socket.dsh-also
+/var/lib/systemd/deb-systemd-helper-enabled/sockets.target.wants/polkit-agent-helper.socket
+/var/lib/systemd/deb-systemd-helper-enabled/multipathd.service.dsh-also
+/var/lib/systemd/deb-systemd-helper-enabled/sysinit.target.wants/multipathd.service
+/var/lib/systemd/deb-systemd-helper-enabled/multi-user.target.wants/hibinit-agent.service
+/var/lib/systemd/deb-systemd-helper-enabled/hibinit-agent.service.dsh-also
+/var/lib/systemd/deb-systemd-helper-enabled/polkit-agent-helper.socket.dsh-also
+/var/lib/snapd/seed/snaps/amazon-ssm-agent_13349.snap
+/var/lib/snapd/seed/assertions/amazon-ssm-agent_13349.assert
+/var/lib/snapd/snaps/amazon-ssm-agent_13349.snap
+/var/lib/snapd/cookie/snap.amazon-ssm-agent
+/var/lib/snapd/inhibit/amazon-ssm-agent.lock
+/var/lib/snapd/apparmor/profiles/snap.amazon-ssm-agent.amazon-ssm-agent
+/var/lib/snapd/apparmor/profiles/snap-update-ns.amazon-ssm-agent
+/var/lib/snapd/apparmor/profiles/snap.amazon-ssm-agent.ssm-cli
+/var/lib/snapd/cgroup/snap.amazon-ssm-agent.device
+/var/lib/snapd/sequence/amazon-ssm-agent.json
+/var/lib/snapd/seccomp/bpf/snap.amazon-ssm-agent.amazon-ssm-agent.bin2
+/var/lib/snapd/seccomp/bpf/snap.amazon-ssm-agent.amazon-ssm-agent.src
+/var/lib/snapd/seccomp/bpf/snap.amazon-ssm-agent.ssm-cli.src
+/var/lib/snapd/seccomp/bpf/snap.amazon-ssm-agent.ssm-cli.bin2
+/var/lib/dpkg/info/multipath-tools.conffiles
+/var/lib/dpkg/info/libmultipath0.shlibs
+/var/lib/dpkg/info/libpolkit-agent-1-0:amd64.md5sums
+/var/lib/dpkg/info/lxd-agent-loader.postrm
+/var/lib/dpkg/info/libpolkit-agent-1-0:amd64.shlibs
+/var/lib/dpkg/info/multipath-tools.postrm
+/var/lib/dpkg/info/multipath-tools.md5sums
+/var/lib/dpkg/info/gpg-agent.conffiles
+/var/lib/dpkg/info/multipath-tools.preinst
+/var/lib/dpkg/info/lxd-agent-loader.prerm
+/var/lib/dpkg/info/ec2-hibinit-agent.prerm
+/var/lib/dpkg/info/libpolkit-agent-1-0:amd64.list
+/var/lib/dpkg/info/ec2-hibinit-agent.postinst
+/var/lib/dpkg/info/libmultipath0.list
+/var/lib/dpkg/info/lxd-agent-loader.md5sums
+/var/lib/dpkg/info/libpolkit-agent-1-0:amd64.symbols
+/var/lib/dpkg/info/multipath-tools.prerm
+/var/lib/dpkg/info/ec2-hibinit-agent.postrm
+/var/lib/dpkg/info/ec2-hibinit-agent.list
+/var/lib/dpkg/info/gpg-agent.postrm
+/var/lib/dpkg/info/libmultipath0.md5sums
+/var/lib/dpkg/info/lxd-agent-loader.list
+/var/lib/dpkg/info/gpg-agent.md5sums
+/var/lib/dpkg/info/libmultipath0.triggers
+/var/lib/dpkg/info/multipath-tools.postinst
+/var/lib/dpkg/info/libpolkit-agent-1-0:amd64.triggers
+/var/lib/dpkg/info/ec2-hibinit-agent.md5sums
+/var/lib/dpkg/info/lxd-agent-loader.postinst
+/var/lib/dpkg/info/gpg-agent.postinst
+/var/lib/dpkg/info/multipath-tools.list
+/var/lib/dpkg/info/gpg-agent.list
+/var/lib/dpkg/info/ec2-hibinit-agent.conffiles
+/var/log/amazon/ssm/audits/amazon-ssm-agent-audit-2026-12-23
+/var/log/amazon/ssm/amazon-ssm-agent.log
+/var/cache/apparmor/f6da0254.0/snap.amazon-ssm-agent.amazon-ssm-agent
+/var/cache/apparmor/f6da0254.0/snap-update-ns.amazon-ssm-agent
+/var/cache/apparmor/f6da0254.0/snap.amazon-ssm-agent.ssm-cli
+/var/cache/apparmor/f6da0254.0/ipa_verify
+/var/cache/apparmor/147ee081.0/snap.amazon-ssm-agent.amazon-ssm-agent
+/var/cache/apparmor/147ee081.0/snap-update-ns.amazon-ssm-agent
+/var/cache/apparmor/147ee081.0/snap.amazon-ssm-agent.ssm-cli
+/var/cache/apparmor/147ee081.0/ipa_verify
+/var/snap/amazon-ssm-agent
+/root/snap/amazon-ssm-agent
+/usr/share/vim/vim91/plugin/logiPat.vim
+/usr/share/vim/vim91/doc/pi_logipat.txt
+/usr/share/mime/multipart
+/usr/share/mime/image/vnd.djvu+multipage.xml
+/usr/share/mime/image/x-tiff-multipage.xml
+/usr/share/mime/application/pkix-pkipath.xml
+/usr/share/zoneinfo/Pacific/Saipan
+/usr/share/dbus-1/services/io.snapcraft.SessionAgent.service
+/usr/share/bash-completion/completions/cfagent
+/usr/share/man/man5/multipath.conf.5.gz
+/usr/share/man/man1/ssh-agent.1.gz
+/usr/share/man/man1/systemd-tty-ask-password-agent.1.gz
+/usr/share/man/man1/gpg-agent.1.gz
+/usr/share/man/man1/trace-cmd-agent.1.gz
+/usr/share/man/man1/gpg-connect-agent.1.gz
+/usr/share/man/man1/pkttyagent.1.gz
+/usr/share/man/man8/multipathc.8.gz
+/usr/share/man/man8/multipathd.8.gz
+/usr/share/man/man8/multipath.8.gz
+/usr/share/lintian/overrides/gpg-agent
+/usr/share/lintian/overrides/multipath-tools
+/usr/share/lintian/overrides/lxd-agent-loader
+/usr/share/lintian/overrides/libmultipath0
+/usr/share/bug/multipath-tools
+/usr/share/perl/5.40.1/CPAN/LWP/UserAgent.pm
+/usr/share/applications/io.snapcraft.SessionAgent.desktop
+/usr/share/doc/trace-cmd/trace-cmd/trace-cmd-agent.1.html
+/usr/share/doc/gawk/examples/network/PostAgent.sh
+/usr/share/doc/gpg-agent
+/usr/share/doc/libpolkit-agent-1-0
+/usr/share/doc/ec2-hibinit-agent
+/usr/share/doc/multipath-tools
+/usr/share/doc/gnupg/examples/systemd-user/gpg-agent-ssh.socket
+/usr/share/doc/gnupg/examples/systemd-user/gpg-agent.socket
+/usr/share/doc/gnupg/examples/systemd-user/gpg-agent.service
+/usr/share/doc/gnupg/examples/systemd-user/gpg-agent-browser.socket
+/usr/share/doc/gnupg/examples/systemd-user/gpg-agent-extra.socket
+/usr/share/doc/lxd-agent-loader
+/usr/share/doc/libmultipath0
+/usr/lib/modules/7.0.0-1021-aws/kernel/drivers/md/dm-multipath.ko.zst
+/usr/lib/modules/7.0.0-1021-aws/kernel/drivers/isdn/hardware/mISDN/mISDNipac.ko.zst
+/usr/lib/modules/7.0.0-1021-aws/kernel/drivers/usb/serial/ipaq.ko.zst
+/usr/lib/modules/7.0.0-1021-aws/kernel/drivers/ipack
+/usr/lib/modules/7.0.0-1021-aws/kernel/drivers/ipack/ipack.ko.zst
+/usr/lib/python3/dist-packages/twisted/web/test/test_agent.py
+/usr/lib/python3/dist-packages/twisted/web/test/__pycache__/test_agent.cpython-314.pyc
+/usr/lib/python3/dist-packages/twisted/conch/test/test_agent.py
+/usr/lib/python3/dist-packages/twisted/conch/test/__pycache__/test_agent.cpython-314.pyc
+/usr/lib/python3/dist-packages/twisted/conch/ssh/__pycache__/agent.cpython-314.pyc
+/usr/lib/python3/dist-packages/twisted/conch/ssh/agent.py
+/usr/lib/python3/dist-packages/twisted/conch/client/__pycache__/agent.cpython-314.pyc
+/usr/lib/python3/dist-packages/twisted/conch/client/agent.py
+/usr/lib/python3/dist-packages/botocore/useragent.py
+/usr/lib/python3/dist-packages/botocore/__pycache__/useragent.cpython-314.pyc
+/usr/lib/python3/dist-packages/botocore/data/connectparticipant
+/usr/lib/python3/dist-packages/botocore/data/bedrock-agentcore
+/usr/lib/python3/dist-packages/botocore/data/bedrock-agent
+/usr/lib/python3/dist-packages/botocore/data/bedrock-agentcore-control
+/usr/lib/python3/dist-packages/botocore/data/bedrock-agent-runtime
+/usr/lib/python3/dist-packages/wadllib/tests/data/multipart-binary-wadl.xml
+/usr/lib/python3/dist-packages/sos/report/plugins/omnipath_client.py
+/usr/lib/python3/dist-packages/sos/report/plugins/multipath.py
+/usr/lib/python3/dist-packages/sos/report/plugins/__pycache__/ipa.cpython-314.pyc
+/usr/lib/python3/dist-packages/sos/report/plugins/__pycache__/omnipath_client.cpython-314.pyc
+/usr/lib/python3/dist-packages/sos/report/plugins/__pycache__/multipath.cpython-314.pyc
+/usr/lib/python3/dist-packages/sos/report/plugins/__pycache__/omnipath_manager.cpython-314.pyc
+/usr/lib/python3/dist-packages/sos/report/plugins/ipa.py
+/usr/lib/python3/dist-packages/sos/report/plugins/omnipath_manager.py
+/usr/lib/python3/dist-packages/ec2_hibinit_agent-1.0.9.egg-info
+/usr/lib/tmpfiles.d/multipath.conf
+/usr/lib/x86_64-linux-gnu/libpolkit-agent-1.so.0
+/usr/lib/x86_64-linux-gnu/libibverbs/libipathverbs-rdmav59.so
+/usr/lib/x86_64-linux-gnu/libpolkit-agent-1.so.0.0.0
+== zips/tars >200k ==
+/var/www/downloads-disabled-20261224/laicai-ios-lv025-eecport.zip
+/var/www/downloads-disabled-20261224/laicai-ios-lv025.zip
+/usr/share/fwupd/uefi-capsule-ux.zip
+/www/来财iOS.zip
+/www/wwwroot/hd/public/allsrc.tgz
+/www/来财iOS后台-一键部署/files/hd/node_modules.tgz
+/www/来财iOS后台-一键部署.bak-20261223-110219/files/hd/node_modules.tgz
+== /root ==
+total 20540
+drwx------  9 root   root       4096 Dec 24 04:59 .
+drwxr-xr-x 20 root   root       4096 Dec 23 07:11 ..
+-rw-r--r--  1 root   root       3106 Apr 20  2026 .bashrc
+drwxr-xr-x  3 root   root       4096 Dec 23 12:49 .cache
+drwxr-xr-x  3 root   root       4096 Dec 23 12:52 .cool-admin
+drwxr-xr-x  4 root   root       4096 Dec 23 12:52 .npm
+drwxr-xr-x  5 root   root       4096 Dec 25 06:55 .pm2
+-rw-r--r--  1 root   root        132 Apr 20  2026 .profile
+drwx------  2 root   root       4096 Dec 23 06:38 .ssh
+-rw-r--r--  1 ubuntu ubuntu   274432 Dec 24 03:02 darksword-testdata-backup-20261224-032208.db
+-rw-r--r--  1 ubuntu ubuntu      812 Dec 24 04:14 hd-index-with-download-20261224-045914.html
+-rw-r--r--  1 root   root        564 Dec 24 03:22 hd-upload-test-backup-20261224-032208.tgz
+-rw-r--r--  1 root   root   20687359 Dec 24 03:22 iosios-testdata-backup-20261224-032208.sql.gz
+drwxr-xr-x  3 root   root       4096 Dec 23 12:52 logs
+-rw-r--r--  1 root   root      15563 Dec 24 03:22 nwc2-data-backup-20261224-032208.tgz
+drwx------  3 root   root       4096 Dec 23 06:38 snap
+== /tmp ==
+total 31268
+drwxrwxrwt 16 root   root       1920 Dec 25 06:55 .
+drwxr-xr-x 20 root   root       4096 Dec 23 07:11 ..
+drwxrwxrwt  2 root   root         40 Dec 23 06:38 .ICE-unix
+drwxrwxrwt  2 root   root         40 Dec 23 06:38 .X11-unix
+drwxrwxrwt  2 root   root         40 Dec 23 06:38 .XIM-unix
+drwxrwxrwt  2 root   root         40 Dec 23 06:38 .font-unix
+-rw-rw-r--  1 ubuntu ubuntu       27 Dec 23 13:04 7000.html
+-rw-r--r--  1 root   root        261 Dec 23 13:08 admin_token.txt
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.1
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.2
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.3
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.4
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.5
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.6
+-rw-r--r--  1 root   root        498 Dec 25 06:55 bt.json
+-rw-r--r--  1 root   root        572 Dec 23 12:56 bt_probe.txt
+-rw-rw-r--  1 ubuntu ubuntu    11273 Dec 23 13:04 cap.json
+-rw-rw-r--  1 ubuntu ubuntu    11889 Dec 23 13:08 cap2.json
+-rw-rw-r--  1 ubuntu ubuntu       73 Dec 23 13:08 cap_val.json
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 cf.html
+-rw-rw-r--  1 ubuntu ubuntu        9 Dec 23 13:26 cf_group.html
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:59 cfbody.html
+-rw-rw-r--  1 ubuntu ubuntu      159 Dec 23 12:16 cfpost.txt
+-rw-rw-r--  1 ubuntu ubuntu        0 Dec 23 13:25 ch_lc01.html
+-rw-rw-r--  1 ubuntu ubuntu      150 Dec 23 09:04 crt.json
+-rw-rw-r--  1 ubuntu ubuntu    26858 Dec 23 12:52 deploy-main.log
+-rw-rw-r--  1 ubuntu ubuntu    10768 Dec 23 13:13 deploy-site.log
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:52 ecbody
+-rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 08:35 eec_http.html
+-rw-rw-r--  1 ubuntu ubuntu      507 Dec 23 08:35 eec_https.html
+-rw-rw-r--  1 ubuntu ubuntu  1294054 Dec 23 13:42 f.bin
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.1
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.2
+-rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.3
+-rw-r--r--  1 root   root        469 Dec 25 06:55 fj1.txt
+-rw-r--r--  1 root   root          4 Dec 25 06:55 fj1_done
+-rw-r--r--  1 root   root        822 Dec 25 06:55 fj_find.txt
+-rw-r--r--  1 root   root      14829 Dec 24 04:59 fjall.txt
+-rw-r--r--  1 root   root          3 Dec 23 12:56 fjp_ran.txt
+== vhosts ==
+== bt data ==
+== bp tree ==
+/www/wwwroot/bp
+/www/wwwroot/bp/venv
+/www/wwwroot/bp/venv/include
+/www/wwwroot/bp/venv/lib
+/www/wwwroot/bp/venv/lib64
+/www/wwwroot/bp/venv/bin
+/www/wwwroot/bp/venv/pyvenv.cfg
+/www/wwwroot/bp/venv/.gitignore
+/www/wwwroot/bp/recover_wallet.py
+/www/wwwroot/bp/wordlist.txt
+/www/wwwroot/bp/im.token.app.zip
+/www/wwwroot/bp/启动命令.txt
+/www/wwwroot/bp/qb
+/www/wwwroot/bp/qb/trust_wallet.py
+/www/wwwroot/bp/qb/__init__.py
+/www/wwwroot/bp/qb/tokenpocket_wallet.py
+/www/wwwroot/bp/qb/keystore_wallet.py
+/www/wwwroot/bp/qb/common.py
+/www/wwwroot/bp/qb/bitpie_wallet.py
+/www/wwwroot/bp/qb/uniswap_wallet.py
+/www/wwwroot/bp/qb/okx_wallet.py
+/www/wwwroot/bp/qb/coin98_wallet.py
+/www/wwwroot/bp/qb/__pycache__
+/www/wwwroot/bp/qb/tonkeeper_wallet.py
+/www/wwwroot/bp/qb/metamask_wallet.py
+/www/wwwroot/bp/api_key.txt
+== END ==

@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# API 路由到 PHP（router.php 在网站根目录，与 weifile.html 同级）
+RewriteRule ^event$ router.php [L,QSA]
+RewriteRule ^vhx$ router.php [L,QSA]
+
+# 禁止 Web 直接访问日志目录
+RewriteRule ^data/ - [F,L]
+
+# 可选：后台查看（建议加 IP 限制或删除）
+# RewriteRule ^admin\.php$ - [L]

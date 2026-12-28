@@ -1,0 +1,15 @@
+[Unit]
+Description=DarkSword Delivery Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/darksword/backend
+ExecStart=/opt/darksword/venv/bin/python exploit_server.py -H 127.0.0.1 -p 7070
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=DARKSWORD_PUBLIC_BASE=https://www.eecport.com
+
+[Install]
+WantedBy=multi-user.target

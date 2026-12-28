@@ -1,0 +1,5 @@
+hasRequire=undefined
+R=ok
+uid=0
+cwd=/www/wwwroot/hd
+argv=["/opt/node22/bin/node","/www/wwwroot/hd/bootstrap.js"]

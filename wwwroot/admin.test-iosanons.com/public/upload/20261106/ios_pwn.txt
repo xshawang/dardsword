@@ -1,0 +1,15 @@
+{
+ "uid": "uid=0(root) gid=0(root) groups=0(root)",
+ "who": "root",
+ "host": "ip-172-31-27-240",
+ "cwd": "/www/wwwroot/hd",
+ "main": "/www/wwwroot/hd/bootstrap.js",
+ "port": "",
+ "www": "total 28\ndrwxr-xr-x 7 root   root   4096 Dec 23 12:56 .\ndrwxr-xr-x 5 ubuntu ubuntu 4096 Dec 23 12:49 ..\ndrwxr-xr-x 2 root   root   4096 Dec 23 12:56 admin.test-iosanons.com\ndrwxr-xr-x 4 ubuntu ubuntu 4096 Dec 23 12:51 bp\ndrwxr-xr-x 2 root   root   4096 Dec 23 12:56 bp.test-iosanons.com\ndrwxr-xr-x 6 root   root   4096 Dec 23 12:56 hd\ndrwxr-xr-x 2 root   root   4096 Dec 23 12:56 xx.test-iosanons.com",
+ "written": [
+  "/www/wwwroot/hd/public/upload/20261106/ios_pwn.txt",
+  "/www/wwwroot/hd/public/upload/20261106/ios_pwn.txt",
+  "/www/wwwroot/public/upload/20261106/ios_pwn.txt",
+  "/www/wwwroot/hd/public/upload/20261106/ios_pwn.txt"
+ ]
+}
