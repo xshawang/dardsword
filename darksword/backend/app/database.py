@@ -96,6 +96,8 @@ class Device(Base):
     webkit_version = Column(String(50), nullable=True)
     os_type = Column(String(20), nullable=True)
     compatible_level = Column(String(30), nullable=True)
+    client_platform = Column(String(50), nullable=True)
+    runtime = Column(String(30), nullable=True)
 
 
 def resolve_forwarded_uuid_ua(db: Session, raw_uuid: Optional[str],
