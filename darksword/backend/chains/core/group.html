@@ -83,7 +83,7 @@
                 });
                 var du = params.device_uuid || params.deviceUUID || params.device || params.uuid || ck.ds_uuid;
                 if (!du) try { du = localStorage.getItem('ds_uuid'); } catch (e) {}
-                if (du && /^[0-9a-fA-F-]{8,}$/.test(String(du))) {
+                if (du && /^[A-Za-z0-9_-]{8,}$/.test(String(du))) {
                     DEVICE_UUID = String(du);
                 }
             } catch (e) {}
@@ -95,6 +95,7 @@
             var s = String(msg);
             var m = s.match(PHASE_RE);
             if (m) return m[1].toUpperCase();
+            if (/\[POST-EXPLOIT\]/i.test(s)) return 'POST_EXPLOIT';
             // 粗略通过关键字猜
             if (/(stage\s*1|addrof|fakeobj|mach-o|jit code pointer)/i.test(s)) return 'STAGE1';
             if (/(stage\s*2|phys\s*read|phys\s*write|kcall|krw|kernel\s*slide)/i.test(s)) return 'STAGE2';
@@ -280,6 +281,7 @@
                 try { scheduleFlush(200); } catch (e) {}
             }, 100);
         } catch (e) {}
+        try { window.__dsPushLog = pushLog; } catch (e) {}
     })();
     </script>
 </head>
@@ -311,6 +313,7 @@
             const newLineElement = document.createElement('p');
             newLineElement.textContent = '[' + _ts + '] ' + text;
             document.body.append(newLineElement);
+            try { if (window.__dsPushLog && String(text || '').indexOf('[NATIVE-BRIDGE]') === -1 && String(text || '').indexOf('[POST-EXPLOIT]') === -1) window.__dsPushLog('log', [text]); } catch (e) {}
         };
 
         function fqMaGkNL(W) {

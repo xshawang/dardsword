@@ -50,7 +50,7 @@
   /* ── identity (must match zk-reg.js so logs attach to the same device) ── */
   function dev() {
     var u = lsGet('zk_device_uuid') || lsGet('ds_uuid') || ckGet('ds_uuid');
-    if (u && u.replace(/-/g, '').length >= 16) return u.replace(/-/g, '').toUpperCase();
+    if (u && u.replace(/-/g, '').length >= 16) return u;
     return '';
   }
 

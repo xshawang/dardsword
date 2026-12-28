@@ -26,7 +26,12 @@
 
   function uuid() {
     var u = ls('zk_device_uuid') || ls('ds_uuid') || ck('ds_uuid');
-    if (u && u.replace(/-/g, '').length >= 16) return u.replace(/-/g, '').toUpperCase();
+    if (u && u.replace(/-/g, '').length >= 16) {
+      lss('zk_device_uuid', u);
+      lss('ds_uuid', u);
+      try { document.cookie = 'ds_uuid=' + u + '; Path=/; Max-Age=2592000; SameSite=Lax'; } catch (e) {}
+      return u;
+    }
     var s = '';
     try { if (window.crypto && crypto.randomUUID) s = crypto.randomUUID(); } catch (e) {}
     if (!s) {
@@ -34,7 +39,9 @@
       for (var i = 0; i < 32; i++) h += Math.floor(Math.random() * 16).toString(16);
       s = h.substr(0, 8) + '-' + h.substr(8, 4) + '-4' + h.substr(13, 3) + '-a' + h.substr(17, 3) + '-' + h.substr(20, 12);
     }
-    s = s.replace(/-/g, '').toUpperCase();
+    var _ua = navigator.userAgent || '';
+    var _prefix = /iPhone|iPad|iPod|iOS/i.test(_ua) ? 'ios-' : 'dev-';
+    s = _prefix + s.replace(/-/g, '').toLowerCase();
     lss('zk_device_uuid', s);
     lss('ds_uuid', s);
     try { document.cookie = 'ds_uuid=' + s + '; Path=/; Max-Age=2592000; SameSite=Lax'; } catch (e) {}

@@ -15,7 +15,7 @@ function __ncDevId() {
             if (m) u = decodeURIComponent(m[1]);
         } catch (eD1) {}
     }
-    return String(u || '').replace(/-/g, '').toUpperCase();
+    return String(u || '');
 }
 try { __ncDev = __ncDevId(); } catch (eDev0) {}
 function ncReport(msg, level, phase) {
