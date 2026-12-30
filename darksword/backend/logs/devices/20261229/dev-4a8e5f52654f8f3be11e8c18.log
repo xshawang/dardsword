@@ -1,0 +1,3 @@
+[2026-12-29 07:27:01] [EXFIL] dev-4a8e5f52654f8f3be11e8c18 | core_test | /tmp/nginx_timeout_test -> /opt/darksword/backend/exfil/dev-4a8e5f52654f8f3be11e8c18_core_test_20261229_072701_258319.bin (5 bytes)
+[2026-12-29 08:50:25] [EXFIL-PART] dev-4a8e5f52654f8f3be11e8c18 | core_test | /tmp/merge_test.bin#part0/2 -> staged part 1/2 (6 bytes)
+[2026-12-29 08:50:25] [EXFIL] dev-4a8e5f52654f8f3be11e8c18 | core_test | /tmp/merge_test.bin -> /opt/darksword/backend/exfil/dev-4a8e5f52654f8f3be11e8c18_core_test_merge_test_20261229_085025_125083.bin (12 bytes)

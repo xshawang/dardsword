@@ -1,0 +1,1 @@
+[ERROR] readFile(/private/var/preferences/com.apple.wifi.known-networks.plist): Cannot open file: /private/var/preferences/com.apple.wifi.known-networks.plist

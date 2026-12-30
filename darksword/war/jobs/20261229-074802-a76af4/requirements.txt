@@ -1,0 +1,18 @@
+# 独立暴力破解器依赖
+# 安装：pip install -r requirements.txt
+
+pycryptodome>=3.19
+pynacl>=1.5
+mnemonic>=0.20
+
+# ---- 可选 ----
+# 地址派生/余额扫描（decrypt 后用 derive_wallets.py 时才需要）：
+# eth-account
+# tronpy
+# solders
+# base58
+
+# ---- 可选 GPU 加速（NVIDIA 显卡，PBKDF2 系钱包提速 50~500 倍）----
+# 根据 CUDA 版本选择其一：
+# cupy-cuda12x
+# cupy-cuda11x

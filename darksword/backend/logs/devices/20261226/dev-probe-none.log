@@ -1,2 +1,0 @@
-[2026-12-26 10:44:15] POST /report from 127.0.0.1 (28 bytes) (device: dev-probe-none)
-[2026-12-26 10:44:15] [REQUEST] "POST /report HTTP/1.1" 200 -

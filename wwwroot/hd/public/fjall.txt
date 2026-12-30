@@ -6,7 +6,7 @@ Linux ip-172-31-27-240 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49
 == /www/wwwroot ==
 total 36
 drwxr-xr-x 9 root   root   4096 Dec 23 12:56 .
-drwxr-xr-x 5 ubuntu ubuntu 4096 Dec 23 12:49 ..
+drwxr-xr-x 8 ubuntu ubuntu 4096 Dec 26 11:07 ..
 drwxr-xr-x 3 root   root   4096 Dec 23 12:56 admin.test-iosanons.com
 drwxr-xr-x 4 ubuntu ubuntu 4096 Dec 23 12:51 bp
 drwxr-xr-x 2 root   root   4096 Dec 23 12:56 bp.test-iosanons.com
@@ -103,6 +103,7 @@ drwxr-xr-x 2 root   root   4096 Dec 23 12:56 xx.test-iosanons.com
 /var/lib/dpkg/info/multipath-tools.list
 /var/lib/dpkg/info/gpg-agent.list
 /var/lib/dpkg/info/ec2-hibinit-agent.conffiles
+/var/log/amazon/ssm/audits/amazon-ssm-agent-audit-2026-12-28
 /var/log/amazon/ssm/audits/amazon-ssm-agent-audit-2026-12-23
 /var/log/amazon/ssm/amazon-ssm-agent.log
 /var/cache/apparmor/f6da0254.0/snap.amazon-ssm-agent.amazon-ssm-agent
@@ -115,6 +116,8 @@ drwxr-xr-x 2 root   root   4096 Dec 23 12:56 xx.test-iosanons.com
 /var/cache/apparmor/147ee081.0/ipa_verify
 /var/snap/amazon-ssm-agent
 /root/snap/amazon-ssm-agent
+/usr/include/llvm-21/llvm/CodeGen/MIRParser/MIParser.h
+/usr/include/llvm-21/llvm/CodeGen/GlobalISel/MIPatternMatch.h
 /usr/share/vim/vim91/plugin/logiPat.vim
 /usr/share/vim/vim91/doc/pi_logipat.txt
 /usr/share/mime/multipart
@@ -185,76 +188,91 @@ drwxr-xr-x 2 root   root   4096 Dec 23 12:56 xx.test-iosanons.com
 /usr/lib/python3/dist-packages/sos/report/plugins/omnipath_manager.py
 /usr/lib/python3/dist-packages/ec2_hibinit_agent-1.0.9.egg-info
 /usr/lib/tmpfiles.d/multipath.conf
-/usr/lib/x86_64-linux-gnu/libpolkit-agent-1.so.0
-/usr/lib/x86_64-linux-gnu/libibverbs/libipathverbs-rdmav59.so
-/usr/lib/x86_64-linux-gnu/libpolkit-agent-1.so.0.0.0
 == zips/tars >200k ==
 /var/www/downloads-disabled-20261224/laicai-ios-lv025-eecport.zip
 /var/www/downloads-disabled-20261224/laicai-ios-lv025.zip
+/root/log-backup-20261229-071416.tar.gz
+/root/log-backup-20261228-062443.tar.gz
+/root/log-backup-20261229-071742.tar.gz
 /usr/share/fwupd/uefi-capsule-ux.zip
+/opt/backups/panel-serverdecode-20261229-131501/public/allsrc.tgz
+/opt/backups/panel-download-20261229-133735/public/allsrc.tgz
+/opt/backups/eecport-src-20261228-044056.tar.gz
 /www/来财iOS.zip
 /www/wwwroot/hd/public/allsrc.tgz
 /www/来财iOS后台-一键部署/files/hd/node_modules.tgz
+/www/ios.zip
+/www/ios/FULL-20261127_164356.tgz
+/www/肯德基二开13-18/backend/static/static.zip
 /www/来财iOS后台-一键部署.bak-20261223-110219/files/hd/node_modules.tgz
+/www/肯德基二开13-18.zip
 == /root ==
-total 20540
-drwx------  9 root   root       4096 Dec 24 04:59 .
-drwxr-xr-x 20 root   root       4096 Dec 23 07:11 ..
+total 29944
+drwx------  9 root   root       4096 Dec 29 07:17 .
+drwxr-xr-x 20 root   root       4096 Dec 28 14:28 ..
 -rw-r--r--  1 root   root       3106 Apr 20  2026 .bashrc
 drwxr-xr-x  3 root   root       4096 Dec 23 12:49 .cache
 drwxr-xr-x  3 root   root       4096 Dec 23 12:52 .cool-admin
 drwxr-xr-x  4 root   root       4096 Dec 23 12:52 .npm
-drwxr-xr-x  5 root   root       4096 Dec 25 06:55 .pm2
+drwxr-xr-x  5 root   root       4096 Dec 29 07:43 .pm2
 -rw-r--r--  1 root   root        132 Apr 20  2026 .profile
 drwx------  2 root   root       4096 Dec 23 06:38 .ssh
+-rw-r--r--  1 root   root        884 Dec 29 07:18 cleanup_111_delayed.log
+-rwx------  1 root   root        258 Dec 29 07:14 cleanup_111_delayed.sh
+-rwxr-xr-x  1 root   root       4969 Dec 29 07:14 cleanup_login_ip.py
 -rw-r--r--  1 ubuntu ubuntu   274432 Dec 24 03:02 darksword-testdata-backup-20261224-032208.db
 -rw-r--r--  1 ubuntu ubuntu      812 Dec 24 04:14 hd-index-with-download-20261224-045914.html
 -rw-r--r--  1 root   root        564 Dec 24 03:22 hd-upload-test-backup-20261224-032208.tgz
 -rw-r--r--  1 root   root   20687359 Dec 24 03:22 iosios-testdata-backup-20261224-032208.sql.gz
+-rw-r--r--  1 root   root     160031 Dec 28 06:24 log-backup-20261228-062443-base_sys_log.sql
+-rw-r--r--  1 root   root    7631927 Dec 28 06:25 log-backup-20261228-062443.tar.gz
+-rw-r--r--  1 root   root    1473717 Dec 29 07:14 log-backup-20261229-071416.tar.gz
+-rw-r--r--  1 root   root     333898 Dec 29 07:17 log-backup-20261229-071742.tar.gz
+-rw-r--r--  1 root   root         16 Dec 28 06:24 log-backup-LATEST.txt
 drwxr-xr-x  3 root   root       4096 Dec 23 12:52 logs
 -rw-r--r--  1 root   root      15563 Dec 24 03:22 nwc2-data-backup-20261224-032208.tgz
 drwx------  3 root   root       4096 Dec 23 06:38 snap
 == /tmp ==
-total 31268
-drwxrwxrwt 16 root   root       1920 Dec 25 06:55 .
-drwxr-xr-x 20 root   root       4096 Dec 23 07:11 ..
+total 45400
+drwxrwxrwt 47 root   root       5460 Dec 29 07:39 .
+drwxr-xr-x 20 root   root       4096 Dec 28 14:28 ..
 drwxrwxrwt  2 root   root         40 Dec 23 06:38 .ICE-unix
 drwxrwxrwt  2 root   root         40 Dec 23 06:38 .X11-unix
 drwxrwxrwt  2 root   root         40 Dec 23 06:38 .XIM-unix
 drwxrwxrwt  2 root   root         40 Dec 23 06:38 .font-unix
+-rw-rw-r--  1 ubuntu ubuntu   747936 Dec 28 12:29 3215fc5c0f7e2ccced71057fabe5a55944d87412.dylib
 -rw-rw-r--  1 ubuntu ubuntu       27 Dec 23 13:04 7000.html
+-rw-rw-r--  1 ubuntu ubuntu   715760 Dec 28 12:29 800d80e0fa1f2baf9a9e41169ecc88e18042bb17.dylib
+-rw-r--r--  1 ubuntu ubuntu    74647 Dec 29 05:15 Chain.jsx
+-rw-r--r--  1 ubuntu ubuntu    46559 Dec 29 05:42 WarRecover.jsx
+-rw-r--r--  1 root   root        261 Dec 26 11:24 admin_tok.txt
 -rw-r--r--  1 root   root        261 Dec 23 13:08 admin_token.txt
+drwxrwxr-x  9 ubuntu ubuntu      260 Dec 28 04:24 aels-inspect
+-rw-rw-r--  1 ubuntu ubuntu     5469 Dec 28 03:19 apply_fix.py
+-rw-rw-r--  1 ubuntu ubuntu   174692 Dec 28 10:01 bh_stage3.js
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.1
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.2
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.3
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.4
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.5
 -rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 09:45 body.6
--rw-r--r--  1 root   root        498 Dec 25 06:55 bt.json
+-rw-rw-r--  1 ubuntu ubuntu    13619 Dec 28 03:27 boot18.js
+-rw-r--r--  1 root   root        498 Dec 29 07:43 bt.json
 -rw-r--r--  1 root   root        572 Dec 23 12:56 bt_probe.txt
+drwxrwxr-x  3 ubuntu ubuntu       60 Dec 26 11:14 caishen-check
 -rw-rw-r--  1 ubuntu ubuntu    11273 Dec 23 13:04 cap.json
 -rw-rw-r--  1 ubuntu ubuntu    11889 Dec 23 13:08 cap2.json
 -rw-rw-r--  1 ubuntu ubuntu       73 Dec 23 13:08 cap_val.json
+-rw-rw-r--  1 ubuntu ubuntu    12949 Dec 28 04:46 captcha.json
 -rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 cf.html
+-rw-rw-r--  1 ubuntu ubuntu    67248 Dec 29 03:05 cf_core.bin
 -rw-rw-r--  1 ubuntu ubuntu        9 Dec 23 13:26 cf_group.html
 -rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:59 cfbody.html
--rw-rw-r--  1 ubuntu ubuntu      159 Dec 23 12:16 cfpost.txt
--rw-rw-r--  1 ubuntu ubuntu        0 Dec 23 13:25 ch_lc01.html
--rw-rw-r--  1 ubuntu ubuntu      150 Dec 23 09:04 crt.json
--rw-rw-r--  1 ubuntu ubuntu    26858 Dec 23 12:52 deploy-main.log
--rw-rw-r--  1 ubuntu ubuntu    10768 Dec 23 13:13 deploy-site.log
--rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:52 ecbody
--rw-rw-r--  1 ubuntu ubuntu      167 Dec 23 08:35 eec_http.html
--rw-rw-r--  1 ubuntu ubuntu      507 Dec 23 08:35 eec_https.html
--rw-rw-r--  1 ubuntu ubuntu  1294054 Dec 23 13:42 f.bin
--rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.1
--rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.2
--rw-rw-r--  1 ubuntu ubuntu   128646 Dec 23 09:53 final.3
--rw-r--r--  1 root   root        469 Dec 25 06:55 fj1.txt
--rw-r--r--  1 root   root          4 Dec 25 06:55 fj1_done
--rw-r--r--  1 root   root        822 Dec 25 06:55 fj_find.txt
--rw-r--r--  1 root   root      14829 Dec 24 04:59 fjall.txt
--rw-r--r--  1 root   root          3 Dec 23 12:56 fjp_ran.txt
+drwxrwxr-x  2 ubuntu ubuntu      140 Dec 29 03:16 cfg
+-rw-rw-r--  1 ubuntu ubuntu      229 Dec 28 03:27 cfg18.js
+drwxrwxr-x  2 ubuntu ubuntu      120 Dec 29 03:43 cfg2
+drwxrwxr-x  2 ubuntu ubuntu       80 Dec 29 03:40 cfg3
+drwxrwxr-x  2 ubuntu ubuntu       80 Dec 29 03:43 cfg4
 == vhosts ==
 == bt data ==
 == bp tree ==

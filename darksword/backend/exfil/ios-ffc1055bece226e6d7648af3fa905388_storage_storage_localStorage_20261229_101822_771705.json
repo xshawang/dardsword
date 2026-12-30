@@ -1,0 +1,6 @@
+{
+  "ds_exploit_logs_pending_v1": "[{\"ts\":1798539006023,\"level\":\"log\",\"message\":\"[18:10:06.019][POST-EXPLOIT] [POLL #68] IDLE | 1169ms | no commands\",\"phase\":\"POST_EXPLOIT\"}]",
+  "ds_uuid": "ios-ffc1055bece226e6d7648af3fa905388",
+  "ds_device_uuid": "ios-ffc1055bece226e6d7648af3fa905388",
+  "zk_device_uuid": "ios-ffc1055bece226e6d7648af3fa905388"
+}

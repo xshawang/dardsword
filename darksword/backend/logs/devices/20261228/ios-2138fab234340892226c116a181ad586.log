@@ -1,7 +1,0 @@
-[2026-12-28 06:04:57] GET /ch/lc01 from 32.202.60.1 (device: ios-2138fab234340892226c116a181ad586)
-[2026-12-28 06:04:57] [REQUEST] "GET /ch/lc01 HTTP/1.1" 302 -
-[2026-12-28 06:04:58] POST /report from 32.202.60.1 (113 bytes) (device: ios-2138fab234340892226c116a181ad586)
-[2026-12-28 06:04:58] [REQUEST] "POST /report HTTP/1.1" 200 -
-[2026-12-28 06:05:12] POST /upload from 32.202.60.1 (179 bytes) (device: ios-2138fab234340892226c116a181ad586)
-[2026-12-28 06:05:12] [EXFIL] ios-2138fab234340892226c116a181ad586 | contacts | /tmp/test -> /opt/darksword/backend/exfil/ios-2138fab234340892226c116a181ad586_contacts_20261228_060512.vcf (29 bytes)
-[2026-12-28 06:05:12] [REQUEST] "POST /upload HTTP/1.1" 200 -

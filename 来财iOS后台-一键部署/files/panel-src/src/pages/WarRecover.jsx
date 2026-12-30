@@ -205,6 +205,284 @@ function UploadCard({ onDone }) {
   );
 }
 
+/* ───────────────────── 解码服务器 ───────────────────── */
+const utcText = (sec) => {
+  if (!sec) return '—';
+  const d = new Date(Number(sec) * 1000);
+  if (Number.isNaN(d.getTime())) return '—';
+  const p = (x) => String(x).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+};
+
+function ServerFilesModal({ open, onClose, onPick }) {
+  const [dir, setDir] = useState('');
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState('');
+  const [q, setQ] = useState('');
+
+  const load = useCallback(async (path) => {
+    setLoading(true);
+    setErr('');
+    try {
+      const r = await dc.warServerFiles(path);
+      setData(r);
+    } catch (e) {
+      setErr(e.message || '读取服务器目录失败');
+      setData(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    setDir('');
+    setQ('');
+    load('');
+  }, [open, load]);
+
+  const enter = (path) => { setDir(path); setQ(''); load(path); };
+  const up = () => {
+    const parts = dir.split('/').filter(Boolean);
+    parts.pop();
+    enter(parts.join('/'));
+  };
+  const crumbs = [{ name: '根目录', path: '' }];
+  dir.split('/').filter(Boolean).forEach((part, i, arr) => {
+    crumbs.push({ name: part, path: arr.slice(0, i + 1).join('/') });
+  });
+  const entries = (data && data.entries) || [];
+  const filtered = q.trim()
+    ? entries.filter((e) => e.name.toLowerCase().includes(q.trim().toLowerCase()))
+    : entries;
+
+  return (
+    <Modal open={open} onClose={onClose} title="选择服务器文件" width="max-w-3xl"
+      footer={<button onClick={onClose} className="btn-ghost px-4 py-2 text-[12.5px]">取消</button>}>
+      <div className="space-y-3">
+        <div className="rounded-xl border border-white/[.06] bg-black/25 px-3 py-2">
+          <div className="text-[10.5px] text-dim">回传数据根目录</div>
+          <div className="mono mt-0.5 break-all text-[11.5px] text-gold/85">{data?.root || '/opt/darksword/backend/exfil'}</div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button onClick={up} disabled={!dir} className="btn-ghost btn-xs !px-2.5 disabled:opacity-40">
+            <Icon n="left" className="h-3.5 w-3.5" /> 上一级
+          </button>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 text-[11.5px] text-muted">
+            {crumbs.map((c, i) => (
+              <React.Fragment key={c.path || 'root'}>
+                {i > 0 && <span className="text-white/20">/</span>}
+                <button onClick={() => enter(c.path)}
+                  className={`max-w-[220px] truncate rounded px-1.5 py-0.5 hover:bg-white/[.05] ${i === crumbs.length - 1 ? 'text-gold' : 'text-muted hover:text-txt'}`}>{c.name}</button>
+              </React.Fragment>
+            ))}
+          </div>
+          <button onClick={() => load(dir)} className="btn-ghost btn-xs !px-2.5">
+            <Icon n="refresh" className="h-3.5 w-3.5" /> 刷新
+          </button>
+        </div>
+        <div className="relative">
+          <Icon n="search" className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dim" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索当前目录文件名"
+            className="w-full rounded-lg border border-white/10 bg-black/30 py-2 pl-8 pr-3 text-[12px] text-txt outline-none placeholder:text-dim focus:border-gold/40" />
+        </div>
+        <div className="no-sb max-h-[420px] overflow-auto rounded-xl border border-white/[.06]">
+          {loading && <div className="p-6 text-center text-[12px] text-dim">读取中…</div>}
+          {!loading && err && <div className="p-6 text-center text-[12px] text-seal2">{err}</div>}
+          {!loading && !err && filtered.map((e) => (
+            <div key={e.path} className="flex items-center gap-3 border-b border-white/[.045] px-3 py-2.5 last:border-b-0 hover:bg-white/[.02]">
+              <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border ${e.type === 'dir' ? 'border-gold/25 bg-gold/10 text-gold' : 'border-white/10 bg-white/[.03] text-muted'}`}>
+                <Icon n={e.type === 'dir' ? 'folder' : 'note'} className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="mono break-all text-[12px] leading-relaxed text-txt/90" title={e.name}>{e.name}</div>
+                <div className="mt-0.5 text-[10.5px] text-dim">
+                  {e.type === 'dir' ? '目录' : sizeText(e.size)} · {utcText(e.mtime)} UTC
+                </div>
+              </div>
+              {e.type === 'dir' ? (
+                <button onClick={() => enter(e.path)} className="btn-ghost btn-xs !px-2.5">进入</button>
+              ) : (
+                <button onClick={() => onPick(e)} className="btn-gold btn-xs !px-2.5">选择</button>
+              )}
+            </div>
+          ))}
+          {!loading && !err && !filtered.length && (
+            <div className="p-6 text-center text-[12px] text-dim">{q.trim() ? '没有匹配的文件' : '这个目录是空的'}</div>
+          )}
+        </div>
+        <div className="text-[11px] text-dim">共 {entries.length} 项{data?.hidden ? ` · 已隐藏 ${data.hidden} 个日志/错误文件` : ''} · 只显示当前目录，不递归</div>
+      </div>
+    </Modal>
+  );
+}
+
+function ServerDecodeCard({ onDone }) {
+  const toast = useToast();
+  const [picker, setPicker] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [deep, setDeep] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [jobId, setJobId] = useState('');
+  const [job, setJob] = useState(null);
+  const [err, setErr] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const onDoneRef = useRef(onDone);
+  useEffect(() => { onDoneRef.current = onDone; }, [onDone]);
+
+  useEffect(() => {
+    if (!jobId) return undefined;
+    let stop = false;
+    let timer = null;
+    const tick = async () => {
+      try {
+        const d = await dc.warJob(jobId);
+        if (stop) return;
+        setJob(d);
+        if (d.status !== 'queued' && d.status !== 'running') {
+          if (timer) clearInterval(timer);
+          onDoneRef.current && onDoneRef.current();
+        }
+      } catch (e) {
+        if (!stop) setErr(e.message || '读取任务状态失败');
+      }
+    };
+    tick();
+    timer = setInterval(tick, 2000);
+    return () => { stop = true; if (timer) clearInterval(timer); };
+  }, [jobId]);
+
+  const pick = (entry) => {
+    setSelected(entry);
+    setPicker(false);
+    setJobId('');
+    setJob(null);
+    setErr('');
+  };
+
+  const start = async () => {
+    if (!selected) return;
+    setBusy(true);
+    setErr('');
+    setJob(null);
+    setJobId('');
+    try {
+      const r = await dc.warServerDecode({ path: selected.path, deep });
+      setJob(r.job);
+      setJobId(r.job.id);
+      toast('服务器文件已提交解密', 'ok');
+      onDone && onDone();
+    } catch (e) {
+      setErr(e.message || '提交失败');
+      toast(e.message || '提交失败', 'err');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const download = async () => {
+    if (!jobId) return;
+    setDownloading(true);
+    try {
+      const blob = await dc.warZip(jobId);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(job?.name || 'war').replace(/[\\/:*?"<>|]+/g, '_')}_${jobId}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('压缩包已开始下载', 'ok');
+    } catch (e) {
+      toast(e.message || '下载失败', 'err');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const st = job ? (ST[job.status] || ST.queued) : null;
+  const running = job && (job.status === 'queued' || job.status === 'running');
+
+  return (
+    <Card>
+      <SectionTitle
+        title="解码服务器"
+        sub="从服务器回传数据根目录选择文件，按同一套四层逻辑解密，完成后打包下载"
+        right={
+          <div className="flex items-center gap-2 text-[11.5px] text-muted">
+            <span>深度模式</span>
+            <Switch checked={deep} onChange={setDeep} disabled={busy || running} />
+          </div>
+        }
+      />
+      <div className="px-5 pb-5">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/[.07] bg-black/25 p-3">
+          <button onClick={() => setPicker(true)} disabled={busy || running}
+            className="btn-gold px-4 py-2 text-[12.5px] font-semibold disabled:opacity-50">
+            <Icon n="folder" className="h-4 w-4" /> 选择
+          </button>
+          <a href="/download/" target="_blank" rel="noreferrer"
+            className="btn-ghost px-3 py-2 text-[12px]" title="打开回传文件目录（仅 7000 面板）">
+            <Icon n="folder" className="h-4 w-4" /> 目录下载
+          </a>
+          <div className="min-w-0 flex-1">
+            {selected ? (
+              <>
+                <div className="mono break-all text-[12px] leading-relaxed text-txt" title={selected.path}>{selected.name}</div>
+                <div className="mt-0.5 break-all text-[11px] text-dim">回传数据 / {selected.path} · {sizeText(selected.size)}</div>
+              </>
+            ) : (
+              <>
+                <div className="text-[12px] text-muted">未选择文件</div>
+                <div className="mt-0.5 text-[11px] text-dim">根目录：/opt/darksword/backend/exfil</div>
+              </>
+            )}
+          </div>
+          <button onClick={start} disabled={!selected || busy || running}
+            className="btn-ghost px-4 py-2 text-[12.5px] disabled:opacity-40">
+            {busy ? '提交中…' : '开始解密'}
+          </button>
+        </div>
+        {err && <div className="mt-3 rounded-lg border border-seal/25 bg-seal/[.07] px-3 py-2 text-[11.5px] text-seal2">{err}</div>}
+        {job && (
+          <div className="mt-3 rounded-xl border border-white/[.07] bg-white/[.02] p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone={st.tone}>{st.label}</Badge>
+              <span className="text-[12px] text-muted">{STAGE_TEXT[job.stage] || job.stage}</span>
+              {job.deep && <span className="rounded bg-gold/12 px-1.5 py-[1px] text-[10px] text-gold">深度模式</span>}
+              <span className="mono ml-auto text-[12px] text-txt">{job.progress || 0}%</span>
+            </div>
+            <div className="mt-2"><Bar pct={job.progress} status={job.status} /></div>
+            {job.error && <div className="mt-2 text-[11.5px] text-seal2">{job.error}</div>}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {job.status === 'done' && (
+                <>
+                  <button onClick={download} disabled={downloading} className="btn-gold px-4 py-2 text-[12.5px] font-semibold disabled:opacity-50">
+                    <Icon n="dl" className="h-4 w-4" /> {downloading ? '打包中…' : '下载压缩包'}
+                  </button>
+                  <span className="text-[11px] text-dim">
+                    解出 {(job.counts?.mnemonics || 0) + (job.counts?.privateKeys || 0) + (job.counts?.zprvs || 0)} 条机密 · {(job.hit || []).length} 个钱包命中
+                  </span>
+                </>
+              )}
+              {running && <span className="text-[11px] text-gold">正在解密，完成后可下载压缩包…</span>}
+              {job.status === 'failed' && <span className="text-[11px] text-seal2">解密失败，可到下方任务列表查看日志</span>}
+              {job.status === 'cancelled' && <span className="text-[11px] text-dim">任务已取消</span>}
+            </div>
+          </div>
+        )}
+        <p className="mt-3 text-[11.5px] leading-relaxed text-dim">
+          只读取服务器回传数据根目录下的文件；选择后按现有四层解密逻辑处理（深度模式再加 TokenPocket 交易密码穷举），
+          完成后生成包含 summary.txt、decrypted.json、run.log 和原始输入文件的压缩包。
+        </p>
+      </div>
+      <ServerFilesModal open={picker} onClose={() => setPicker(false)} onPick={pick} />
+    </Card>
+  );
+}
+
 /* ───────────────────── 任务详情抽屉 ───────────────────── */
 function SecretRow({ label, value }) {
   return (
@@ -483,6 +761,8 @@ export default function WarRecover() {
       </div>
 
       <UploadCard onDone={() => { setPage(1); load({ page: 1, quiet: true }); }} />
+
+      <ServerDecodeCard onDone={() => { setPage(1); load({ page: 1, quiet: true }); }} />
 
       <Card>
         <SectionTitle

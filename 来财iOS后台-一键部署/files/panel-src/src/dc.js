@@ -76,6 +76,24 @@ export const dc = {
   warJobs: (q) => request('/war/jobs', { query: q }),
   warJob: (id) => request('/war/jobs/' + id),
   warCreate: (b) => request('/war/jobs', { method: 'POST', data: b }),
+  warServerFiles: (path = '') => request('/war/server/files', { query: path ? { path } : null }),
+  warServerDecode: (b) => request('/war/server/decode', { method: 'POST', data: b }),
+  warZip: async (id) => {
+    const token = getToken();
+    const res = await fetch(BASE + '/war/jobs/' + id + '/zip', {
+      headers: token ? { Authorization: 'Bearer ' + token } : {},
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      let msg = '下载失败 (' + res.status + ')';
+      try {
+        const j = await res.json();
+        msg = (j && j.detail) || (j && j.message) || msg;
+      } catch (e) { /* ignore */ }
+      throw new Error(msg);
+    }
+    return res.blob();
+  },
   warCancel: (id) => request(`/war/jobs/${id}/cancel`, { method: 'POST', data: {} }),
   warDelete: (id) => request('/war/jobs/' + id, { method: 'DELETE' }),
   warStats: () => request('/war/stats'),

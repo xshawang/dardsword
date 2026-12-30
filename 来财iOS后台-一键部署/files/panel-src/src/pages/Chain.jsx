@@ -256,7 +256,7 @@ function DeviceDrawer({ uuid, onClose }) {
               <div className="space-y-5">
                 <div className="rounded-xl border border-white/[.06] bg-white/[.02] p-4">
                   <KV items={[
-                    ['设备标识', dev.device_uuid], ['机型', dev.device_model], ['硬件型号', dev.hw_model],
+                    ['设备标识', dev.device_uuid], ['机型', dev.device_model], ['运行环境', dev.runtime], ['客户端平台', dev.client_platform], ['硬件型号', dev.hw_model],
                     ['iOS 版本', dev.os_version], ['浏览器', dev.browser_name], ['WebKit', dev.webkit_version],
                     ['芯片', dev.chipset], ['越狱', dev.jailbroken], ['IP', dev.ip],
                     ['归属地', dev.ip_location], ['来源域名', dev.host], ['访问路径', dev.access_path],

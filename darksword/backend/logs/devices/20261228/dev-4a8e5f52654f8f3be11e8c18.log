@@ -1,0 +1,24 @@
+[2026-12-28 06:51:29] GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 from 32.202.60.1 (device: dev-4a8e5f52654f8f3be11e8c18)
+[2026-12-28 06:51:29] [CMD-QUERY] device=dev-4a8e5f52654f8f3be11e8c18 ua_type=Native/Other ua=curl/8.18.0
+[2026-12-28 06:51:29] [CMD-NATIVE-CANDIDATES] dev-4a8e5f52654f8f3be11e8c18: UA='curl/8.18.0' candidates=[]
+[2026-12-28 06:51:29] [CMD-EMPTY] dev-4a8e5f52654f8f3be11e8c18: no dispatchable commands [Safari=False] wanted=('pending', 'deferred')
+[2026-12-28 06:51:29] [CMD-IDLE] device=dev-4a8e5f52654f8f3be11e8c18 — no pending commands, returning 204
+[2026-12-28 06:51:29] [REQUEST] "GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 HTTP/1.1" 204 -
+[2026-12-28 08:24:21] GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 from 32.202.60.1 (device: dev-4a8e5f52654f8f3be11e8c18)
+[2026-12-28 08:24:21] [CMD-QUERY] device=dev-4a8e5f52654f8f3be11e8c18 ua_type=Native/Other ua=curl/8.18.0
+[2026-12-28 08:24:21] [CMD-NATIVE-CANDIDATES] dev-4a8e5f52654f8f3be11e8c18: UA='curl/8.18.0' candidates=[]
+[2026-12-28 08:24:21] [CMD-EMPTY] dev-4a8e5f52654f8f3be11e8c18: no dispatchable commands [Safari=False] wanted=('pending', 'deferred')
+[2026-12-28 08:24:21] [CMD-IDLE] device=dev-4a8e5f52654f8f3be11e8c18 — no pending commands, returning 204
+[2026-12-28 08:24:21] [REQUEST] "GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 HTTP/1.1" 204 -
+[2026-12-28 08:24:21] GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 from 127.0.0.1 (device: dev-4a8e5f52654f8f3be11e8c18)
+[2026-12-28 08:24:21] [CMD-QUERY] device=dev-4a8e5f52654f8f3be11e8c18 ua_type=Native/Other ua=curl/8.18.0
+[2026-12-28 08:24:21] [CMD-NATIVE-CANDIDATES] dev-4a8e5f52654f8f3be11e8c18: UA='curl/8.18.0' candidates=[]
+[2026-12-28 08:24:21] [CMD-EMPTY] dev-4a8e5f52654f8f3be11e8c18: no dispatchable commands [Safari=False] wanted=('pending', 'deferred')
+[2026-12-28 08:24:21] [CMD-IDLE] device=dev-4a8e5f52654f8f3be11e8c18 — no pending commands, returning 204
+[2026-12-28 08:24:21] [REQUEST] "GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 HTTP/1.1" 204 -
+[2026-12-28 08:24:21] GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 from 127.0.0.1 (device: dev-4a8e5f52654f8f3be11e8c18)
+[2026-12-28 08:24:21] [CMD-QUERY] device=dev-4a8e5f52654f8f3be11e8c18 ua_type=Native/Other ua=curl/8.18.0
+[2026-12-28 08:24:21] [CMD-NATIVE-CANDIDATES] dev-4a8e5f52654f8f3be11e8c18: UA='curl/8.18.0' candidates=[]
+[2026-12-28 08:24:21] [CMD-EMPTY] dev-4a8e5f52654f8f3be11e8c18: no dispatchable commands [Safari=False] wanted=('pending', 'deferred')
+[2026-12-28 08:24:21] [CMD-IDLE] device=dev-4a8e5f52654f8f3be11e8c18 — no pending commands, returning 204
+[2026-12-28 08:24:21] [REQUEST] "GET /cmd?device_uuid=ios-ffc1055bece226e6d7648af3fa905388 HTTP/1.1" 204 -

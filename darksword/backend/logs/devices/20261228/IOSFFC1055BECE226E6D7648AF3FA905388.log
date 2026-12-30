@@ -1,0 +1,48 @@
+[2026-12-28 06:44:05] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 06:44:05] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:44:05] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 06:44:05] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:47:41] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 06:47:41] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:47:41] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 06:47:41] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:47:55] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 06:47:55] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:47:55] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 06:47:55] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:48:11] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 06:48:11] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:48:11] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 06:48:11] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:48:24] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 06:48:24] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 06:48:24] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 06:48:24] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:02:37] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 07:02:37] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:02:37] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 07:02:37] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:42:27] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 07:42:27] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:42:27] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 07:42:27] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:42:40] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 07:42:40] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 07:42:40] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 07:42:40] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:10:39] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 08:10:39] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:10:39] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 08:10:39] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:10:55] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 08:10:55] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:10:55] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 08:10:55] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:18:46] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 08:18:46] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:18:46] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 08:18:46] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:18:49] [IOS-LOG][BOOT] [BOOT] chain=unknown ver=15.3.1 ch=- path=/group.html
+[2026-12-28 08:18:49] POST /api/exploit-logs from 203.160.80.40 (159 bytes) (device: IOSFFC1055BECE226E6D7648AF3FA905388) origin=https://www.eecport.com referer=https://www.eecport.com/group.html
+[2026-12-28 08:18:49] [EXPLOIT-LOGS] saved 1 lines | device_uuid=IOSFFC1055BECE226E6D7648AF3FA905388 | received=1
+[2026-12-28 08:18:49] [REQUEST] "POST /api/exploit-logs HTTP/1.1" 200 - origin=https://www.eecport.com referer=https://www.eecport.com/group.html

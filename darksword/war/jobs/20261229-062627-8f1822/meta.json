@@ -1,0 +1,28 @@
+{
+  "id": "20261229-062627-8f1822",
+  "name": "ios-ffc1055bece226e6d7648af3fa905388_history_20261229_062445_245257",
+  "file": "ios-ffc1055bece226e6d7648af3fa905388_history_20261229_062445_245257.json",
+  "size": 58,
+  "device_uuid": "",
+  "command_id": "",
+  "keychain_items": 0,
+  "sandbox_apps": [],
+  "status": "done",
+  "deep": false,
+  "workers": 2,
+  "stage": "done",
+  "progress": 100,
+  "created": 1798525587.5010705,
+  "started": 1798525588.4117339,
+  "finished": 1798525590.4128277,
+  "pid": null,
+  "error": "",
+  "wallets": [],
+  "hit": [],
+  "counts": {
+    "mnemonics": 0,
+    "privateKeys": 0,
+    "zprvs": 0,
+    "wallets": 0
+  }
+}

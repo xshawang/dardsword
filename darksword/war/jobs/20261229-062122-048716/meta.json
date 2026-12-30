@@ -1,0 +1,28 @@
+{
+  "id": "20261229-062122-048716",
+  "name": "ios-ffc1055bece226e6d7648af3fa905388_keychain-20261229_041338_restored",
+  "file": "ios-ffc1055bece226e6d7648af3fa905388_keychain-20261229_041338_restored.json",
+  "size": 2784617,
+  "device_uuid": "",
+  "command_id": "",
+  "keychain_items": 2,
+  "sandbox_apps": [],
+  "status": "done",
+  "deep": false,
+  "workers": 2,
+  "stage": "done",
+  "progress": 100,
+  "created": 1798525282.0634675,
+  "started": 1798525283.726394,
+  "finished": 1798525285.0689232,
+  "pid": null,
+  "error": "",
+  "wallets": [],
+  "hit": [],
+  "counts": {
+    "mnemonics": 0,
+    "privateKeys": 0,
+    "zprvs": 0,
+    "wallets": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "20261229-072713-c7d4a8",
+  "name": "ios-ffc1055bece226e6d7648af3fa905388_wifi_20261229_065513_126097",
+  "file": "ios-ffc1055bece226e6d7648af3fa905388_wifi_20261229_065513_126097.json",
+  "size": 58,
+  "device_uuid": "",
+  "command_id": "",
+  "keychain_items": 0,
+  "sandbox_apps": [],
+  "status": "done",
+  "deep": false,
+  "workers": 2,
+  "stage": "done",
+  "progress": 100,
+  "created": 1798529233.9327037,
+  "started": 1798529234.2038746,
+  "finished": 1798529234.5825498,
+  "pid": null,
+  "error": "",
+  "wallets": [],
+  "hit": [],
+  "counts": {
+    "mnemonics": 0,
+    "privateKeys": 0,
+    "zprvs": 0,
+    "wallets": 0
+  }
+}

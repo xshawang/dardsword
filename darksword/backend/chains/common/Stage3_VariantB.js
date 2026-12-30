@@ -190,7 +190,13 @@ globalThis.moduleManager.evalCode("ba712ef6c1bf20758e69ab945d2cdfd51e53dcd8", fu
                     i += (127 /* 2004504407 ^ 2004504360 */ & r[n]) << o, o += 7;
                 } while (128 /* 1598192238 ^ 1598192366 */ & r[n++]);
                 if (e === t && 0 !== i) {
-                    n++;
+                    // parse flags (ULEB128): re-export (0x08) / stub (0x10) entries carry no address
+                    let flags = 0;
+                    let fo = 0;
+                    do {
+                        flags += (127 & r[n]) << fo, fo += 7;
+                    } while (128 & r[n++]);
+                    if (flags & 0x08 || flags & 0x10) return 0;   // let Kh() try the next image
                     let t = 0;
                     o = 0;
                     do {
